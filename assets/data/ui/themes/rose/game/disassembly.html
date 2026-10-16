@@ -1,0 +1,27 @@
+<rml>
+    <head>
+        <title>Disassembly</title>
+        <link type="text/template" href="../templates/window-fixed-size.html" />
+        <link type="text/rcss" href="../styles/spritesheet_itemicon.css" />
+        <link type="text/rcss" href="../styles/spritesheet_socketgem.css" />
+        <link type="text/rcss" href="../styles/item_slot.css" />
+        <link type="text/rcss" href="../styles/components.css" />
+        <style>
+            body { width: 340dp; max-width: 92vw; }
+            .disassembly-heading { display: block; margin-top: 12dp; }
+            #disassembly-outputs { max-height: 300dp; overflow-y: auto; min-height: 58dp; }
+        </style>
+    </head>
+    <body template="window-fixed-size" id="disassembly">
+        <div data-model="disassembly">
+            <div class="content-box ui-section ui-item-row">
+                <item-slot id="disassembly-target" class="default" />
+                <div class="ui-item-details"><str string-id="788" class="ui-item-caption" /><span class="ui-section-title">{{target_name}}</span></div>
+            </div>
+            <span class="disassembly-heading ui-section-title">{{output_heading}}</span>
+            <div id="disassembly-outputs" />
+            <span id="disassembly-status" class="ui-status ui-operation-status" data-if="status != ''">{{status}}</span>
+            <div class="ui-actions ui-operation-actions"><button id="disassembly-begin" class="default accept" onclick="begin" data-attrif-disabled="busy"><str string-id="893" /></button></div>
+        </div>
+    </body>
+</rml>

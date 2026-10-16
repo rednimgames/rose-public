@@ -1,0 +1,64 @@
+<rml>
+    <head>
+        <title>Trade</title>
+        <link type="text/template" href="../templates/window-fixed-size.html" />
+        <link type="text/rcss" href="../styles/spritesheet_itemicon.css" />
+        <link type="text/rcss" href="../styles/spritesheet_socketgem.css" />
+        <link type="text/rcss" href="../styles/item_slot.css" />
+        <link type="text/rcss" href="../styles/components.css" />
+        <style>
+            body { width: 504dp; max-width: 94vw; }
+            .trade-offers { display: flex; flex-wrap: wrap; justify-content: center; gap: 12dp; margin-bottom: 12dp; }
+            .trade-offer { display: flex; flex-direction: column; width: 234dp; flex: 0 0 234dp; }
+            .trade-grid { width: 216dp; margin-top: auto; }
+            .trade-status { margin-top: 8dp; }
+            .trade-status.ready { color: #84e06b; }
+            #trade-status { margin-bottom: 8dp; }
+        </style>
+    </head>
+    <body template="window-fixed-size" id="player-trade">
+        <div data-model="player-trade">
+        <div class="trade-offers">
+            <div class="trade-offer ui-section content-box">
+                <div id="my-name" class="ui-section-title">{{ my_name }}</div>
+                <div class="trade-grid ui-slot-grid" id="my-slots">
+                    <item-slot id="trade-slot-0" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-1" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-2" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-3" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-4" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-5" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-6" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-7" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-8" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-9" data-attr-dimmed="dimmed" />
+                </div>
+                <div class="ui-currency ui-footer"><button id="my-money-icon" class="zulie" onclick="money" data-attrif-disabled="!money_enabled" /><span id="my-money">{{ my_money }}</span></div>
+                <div id="my-status" class="trade-status ui-status" data-class-ready="my_ready">{{ my_status }}</div>
+            </div>
+            <div class="trade-offer ui-section content-box">
+                <div id="other-name" class="ui-section-title">{{ other_name }}</div>
+                <div class="trade-grid ui-slot-grid" id="other-slots">
+                    <item-slot id="trade-slot-10" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-11" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-12" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-13" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-14" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-15" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-16" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-17" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-18" data-attr-dimmed="dimmed" />
+                    <item-slot id="trade-slot-19" data-attr-dimmed="dimmed" />
+                </div>
+                <div class="ui-currency ui-footer"><img sprite="button-zulie-n" /><span id="other-money">{{ other_money }}</span></div>
+                <div id="other-status" class="trade-status ui-status" data-class-ready="other_ready">{{ other_status }}</div>
+            </div>
+        </div>
+        <div id="trade-status" class="ui-status">{{ trade_status }}</div>
+        <div class="ui-actions">
+            <button id="ready" class="default" onclick="ready" data-attrif-disabled="!ready_enabled">{{ ready_label }}</button>
+            <button id="confirm" class="default" onclick="confirm" data-attrif-disabled="!confirm_enabled">{{ confirm_label }}</button>
+        </div>
+        </div>
+    </body>
+</rml>

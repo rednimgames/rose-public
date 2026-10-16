@@ -1,0 +1,1499 @@
+<rml>
+    <head>
+        <title>Options</title>
+
+        <link type="text/template" href="../templates/window-resizeable.html" />
+
+        <style>
+            #game-options
+            {
+                min-width: 650dp;
+                min-height: 350dp;
+                width: 870dp;
+                height: 570dp;
+            }
+
+            tabset
+            {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: row;
+                gap: 4dp;
+                box-sizing: border-box;
+            }
+
+            tabset > tabs
+            {
+                width: 140dp;
+                display: block;
+            }
+
+            tabset > panels
+            {
+                flex: 1;
+            }
+
+            panel
+            {
+                height: 100%;
+                padding: 4dp;
+                box-sizing: border-box;
+            }
+
+            .options-panel
+            {
+                display: block;
+                width: 100%;
+                height: 100%;
+                overflow: hidden auto;
+                box-sizing: border-box;
+                padding: 2dp 2dp 2dp 4dp;
+            }
+
+            tab.default
+            {
+                display: inline-block;
+                font-weight: 800;
+                font-effect: outline(1dp black);
+                width: 100%;
+            }
+
+            /* ── Section group boxes ── */
+            .settings-group
+            {
+                display: block;
+                padding: 8dp 10dp;
+                margin-bottom: 6dp;
+                background: rgba(0, 0, 0, 50);
+                border: 1dp rgba(120, 120, 120, 80);
+                border-radius: 4dp;
+                box-sizing: border-box;
+            }
+
+            .settings-group > h3
+            {
+                margin-top: 0;
+                margin-bottom: 4dp;
+                font-size: 1.05em;
+                color: #f39c12;
+                font-effect: outline(1dp black);
+            }
+
+            /* ── Collapsible advanced sections ── */
+            .options-panel details
+            {
+                display: block;
+                margin-bottom: 6dp;
+                padding: 4dp 6dp 8dp 6dp;
+                background: rgba(0, 0, 0, 50);
+                border: 1dp rgba(120, 120, 120, 80);
+                border-radius: 4dp;
+                box-sizing: border-box;
+            }
+
+            .options-panel details > summary
+            {
+                margin-bottom: 4dp;
+            }
+
+            .options-panel details > summary > summary-text
+            {
+                color: #f39c12;
+                font-weight: 800;
+                font-effect: outline(1dp black);
+            }
+
+            /* ── Table layout ── */
+            table.main tr
+            {
+                margin: 3dp 0dp;
+            }
+
+            tr
+            {
+                min-height: 10dp;
+            }
+
+            tr > td:nth-child(1)
+            {
+                width: 185dp;
+                text-align: left;
+            }
+
+            table.sub tr
+            {
+                margin: 0dp;
+            }
+
+            table.sub td
+            {
+                vertical-align: middle;
+            }
+
+            tr.container td
+            {
+                vertical-align: top;
+            }
+
+            /* ── Shortcut sub ── */
+            table.shortcut-sub td
+            {
+                margin-left: 25dp;
+            }
+
+            tr.shortcut-sub > td:nth-child(1)
+            {
+                width: 100%;
+            }
+
+            /* ── Form controls ── */
+            select
+            {
+                width: 180dp;
+            }
+
+            select.small
+            {
+                width: 100dp;
+            }
+
+            select.medium,
+            select.medium#text
+            {
+                width: 130dp;
+            }
+
+            input.range.big
+            {
+                width: 230dp;
+            }
+
+            input.range.full
+            {
+                width: 100%;
+            }
+
+            /* ── Slider row layout ── */
+            .slider-row
+            {
+                display: flex;
+                flex-direction: row;
+                gap: 4dp;
+                padding-right: 4dp;
+            }
+
+            .slider-row input.range
+            {
+                flex: 1;
+            }
+
+            .slider-value
+            {
+                display: inline-block;
+                min-width: 38dp;
+                text-align: right;
+            }
+
+            /* ── Checkbox grid ── */
+            .checkbox-grid
+            {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2dp 0dp;
+            }
+
+            .checkbox-grid > span
+            {
+                width: 100dp;
+            }
+
+            .checkbox-grid > span.wide
+            {
+                width: 200dp;
+            }
+
+            /* ── Key Bindings ── */
+            .keybind-table
+            {
+                width: 100%;
+            }
+
+            .keybind-table tr
+            {
+                margin: 2dp 0dp;
+            }
+
+            .keybind-table thead td
+            {
+                font-weight: 800;
+                font-size: 0.9em;
+                color: #ccc;
+                font-effect: outline(1dp black);
+                padding-bottom: 2dp;
+            }
+
+            .keybind-table td:nth-child(1)
+            {
+                width: auto;
+                line-height: 34dp;
+            }
+
+            .keybind-table td:nth-child(2),
+            .keybind-table td:nth-child(3)
+            {
+                width: 140dp;
+                text-align: center;
+            }
+
+            .keybind-table button.default
+            {
+                min-width: 0dp;
+                width: 130dp;
+            }
+
+            /* ── Misc ── */
+            h3
+            {
+                margin-bottom: 3dp;
+            }
+
+            .button-row
+            {
+                display: flex;
+                justify-content: flex-end;
+                margin-top: 6dp;
+            }
+        </style>
+    </head>
+
+    <body id="game-options" template="window-resizeable">
+        <tabset id="options-tabs">
+            <!-- ===================== VIDEO ===================== -->
+            <tab class="default"><str string-id="478">Video</str></tab>
+            <panel class="content-box">
+                <div class="options-panel" data-model="options-data">
+
+                    <!-- Display -->
+                    <div class="settings-group">
+                        <h3>Display</h3>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td><str string-id="471">Screen Mode</str></td>
+                                    <td>
+                                        <select id="screen-mode" data-value="video.mode" onchange="screen-mode">
+                                            <option value="0" selected>Windowed</option>
+                                            <option value="3">Borderless</option>
+                                            <option value="2">Fullscreen</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Display</td>
+                                    <td>
+                                        <select id="display" data-value="video.display_index" data-attrif-disabled="video.mode == 0" onchange="display-index">
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><str string-id="766">Resolution</str></td>
+                                    <td>
+                                        <select id="resolution" data-value="video.resolution" data-attrif-disabled="video.mode == 3">
+                                            <option value="-1" selected> </option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td><button class="default" onclick="apply_display_mode">Apply</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- General -->
+                    <div class="settings-group">
+                        <h3>General</h3>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="can-resize-window" type="checkbox" data-checked="video.can_resize_window" onchange="can-resize-window"/>
+                                        <label for="can-resize-window">Enable window resizing</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="background-rendering" type="checkbox" data-checked="video.background_render" onchange="background-render"/>
+                                        <label for="background-rendering"><str string-id="1376">Display rendering when window is not active</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="show-fps" type="checkbox" data-checked="video.show_fps" onchange="show-fps"/>
+                                        <label for="show-fps">Display FPS</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="use-vsync" type="checkbox" data-checked="video.use_vsync" onchange="use-vsync"/>
+                                        <label for="use-vsync">Enable Vertical Sync</label>
+                                    </td>
+                                </tr>
+                                <tr data-if="video.use_vsync == false">
+                                    <td>Limit FPS</td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input id="max-fps" type="range" min="15" max="500" data-value="video.max_fps" onchange="max-fps" style="flex: 1" />
+                                            <label class="slider-value" for="max-fps">{{video.max_fps}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Performance -->
+                    <div class="settings-group">
+                        <h3><str string-id="771">Performance</str></h3>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td>Quality</td>
+                                    <td>
+                                        <select data-value="video.graphics_quality" onchange="graphics-quality">
+                                            <option value="0" selected>Minimum</option>
+                                            <option value="1" selected>Low</option>
+                                            <option value="2" selected>Medium</option>
+                                            <option value="3" selected>High</option>
+                                            <option value="4" selected>Ultra</option>
+                                            <option value="5" selected>Custom</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Draw Distance</td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input id="view-range" type="range" min="0" max="4" data-value="video.view_range" onchange="view-range" style="flex: 1" />
+                                            <label class="slider-value" for="view-range">{{video.view_range}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Advanced (collapsible) -->
+                    <details>
+                        <summary>Advanced</summary>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td><str string-id="1135">Anti Aliasing</str></td>
+                                    <td>
+                                        <select id="anti-aliasing" data-value="video.anti_aliasing" onchange="anti-aliasing">
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Shadow Quality</td>
+                                    <td>
+                                        <select data-value="video.shadow_quality" onchange="shadow-quality">
+                                            <option value="0" selected>Off</option>
+                                            <option value="1" selected>Low</option>
+                                            <option value="2" selected>Medium</option>
+                                            <option value="3" selected>High</option>
+                                            <option value="4" selected>Ultra</option>
+                                            <option value="5" selected>Custom</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Glow Quality</td>
+                                    <td>
+                                        <select data-value="video.glow_quality" onchange="glow-quality">
+                                            <option value="0" selected>Off</option>
+                                            <option value="1" selected>Low</option>
+                                            <option value="2" selected>Medium</option>
+                                            <option value="3" selected>High</option>
+                                            <option value="4" selected>Ultra</option>
+                                            <option value="5" selected>Custom</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Glow Brightness</td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="1" max="20" data-value="video.glow_brightness" onchange="glow-brightness" style="flex: 1"/>
+                                            <button class="close" onclick="reset_glow_brightness" />
+                                            <label class="slider-value">{{video.glow_brightness * 10 + '%'}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Particle Brightness</td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="0" max="20" data-value="video.particle_brightness" onchange="particle-brightness" style="flex: 1"/>
+                                            <button class="close" onclick="reset_particle_brightness" />
+                                            <label class="slider-value">{{video.particle_brightness * 10 + '%'}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="particle-invert" type="checkbox" data-checked="video.particle_invert" onchange="particle-brightness"/>
+                                        <label for="particle-invert">Invert particles</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </details>
+
+                    <!-- Limits (collapsible) -->
+                    <details>
+                        <summary>Limits</summary>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="tooltip">
+                                            Max Dynamic Models
+                                            <span class="tooltiptext">Max amount of characters, mounts and PAT displayed.</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="20" max="1000" data-value="video.max_dynamic_models" onchange="max-limits" style="flex: 1"/>
+                                            <label class="slider-value">{{video.max_dynamic_models}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tooltip">
+                                            Max Shadow Models
+                                            <span class="tooltiptext">Max amount of character, mount and pat's shadows displayed.</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="10" max="1000" data-value="video.max_shadow_models" onchange="max-limits" style="flex: 1"/>
+                                            <label class="slider-value">{{video.max_shadow_models}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tooltip">
+                                            Max Effects
+                                            <span class="tooltiptext">Max amount of effects displayed.</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="10" max="2000" data-value="video.max_effects" onchange="max-limits" style="flex: 1"/>
+                                            <label class="slider-value">{{video.max_effects}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tooltip">
+                                            Max Glow Render Units
+                                            <span class="tooltiptext">Max amount of glows displayed.</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="500" max="10000" data-value="video.max_glow_render_units" onchange="max-limits" style="flex: 1"/>
+                                            <label class="slider-value">{{video.max_glow_render_units}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </details>
+
+                </div>
+            </panel>
+
+            <!-- ===================== AUDIO ===================== -->
+            <tab class="default"><str string-id="479">Audio</str></tab>
+            <panel class="content-box">
+                <div class="options-panel" data-model="options-data">
+                    <form>
+
+                        <!-- General Audio -->
+                        <div class="settings-group">
+                            <h3>General</h3>
+                            <table class="main">
+                                <tbody>
+                                    <tr>
+                                        <td>Master Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_master" onchange="audio-master" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_master + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input id="enable-sound" type="checkbox" data-value="audio.enable_sound" onchange="audio-enable" data-checked="audio.enable_sound"/>
+                                            <label for="enable-sound"><str string-id="1360">Enable sound</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input id="background-music" type="checkbox" data-checked="audio.background_player" onchange="audio-background-player"/>
+                                            <label for="background-music"><str string-id="1361">Enable Sound when window is not active</str></label>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Music Type -->
+                        <div class="settings-group">
+                            <h3><str string-id="1362">Music Type</str></h3>
+                            <table class="main">
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input id="music-1" type="radio" value="0" data-checked="audio.music_type" onchange="audio-type"/>
+                                            <label for="music-1"><str string-id="1363">Default</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input id="music-2" type="radio" value="1" data-checked="audio.music_type" onchange="audio-type"/>
+                                            <label for="music-2"><str string-id="1364">Legacy</str></label>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Volume Levels (collapsible) -->
+                        <details>
+                            <summary>Volume Levels</summary>
+                            <table class="main">
+                                <tbody>
+                                    <tr>
+                                        <td>Music Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_background_music" onchange="audio-bgm" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_background_music + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Effects Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_effects" onchange="audio-effects" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_effects + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Footsteps Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_footsteps" onchange="audio-effects" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_footsteps + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input id="other-player-footsteps" type="checkbox" data-checked="audio.other_player_footsteps" onchange="audio-other-player-footsteps"/>
+                                            <label for="other-player-footsteps">Enable other players footsteps</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Vehicles Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_vehicles" onchange="audio-effects" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_vehicles + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>NPC Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_ambient_npc" onchange="audio-effects" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_ambient_npc + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Environment Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_ambient_zone" onchange="audio-effects" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_ambient_zone + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>UI Volume</td>
+                                        <td>
+                                            <div class="slider-row">
+                                                <input type="range" min="0" max="100" data-value="audio.volume_user_interface" onchange="audio-effects" style="flex: 1"/>
+                                                <label class="slider-value">{{audio.volume_user_interface + '%'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="button-row">
+                                <button class="default" onclick="reset_audio_volumes">Reset volumes to default</button>
+                            </div>
+                        </details>
+
+                    </form>
+                </div>
+            </panel>
+
+            <!-- ===================== INTERFACE ===================== -->
+            <tab class="default"><str string-id="480">Interface</str></tab>
+            <panel class="content-box">
+                <div class="options-panel" data-model="options-data">
+                    <form>
+
+                        <!-- Language & Scaling -->
+                        <div class="settings-group">
+                            <h3>General</h3>
+                            <table class="main">
+                                <tbody>
+                                    <tr>
+                                        <td><str string-id="921">Language</str></td>
+                                        <td>
+                                            <select id="language" data-value="interface.language" onchange="interface-language" class="medium">
+                                                <option value="0" selected>English</option>
+                                                <option value="1">Portugu&#234;s</option>
+                                                <option value="2">Fran&#231;ais</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>UI scaling</td>
+                                        <td>
+                                            <select data-value="interface.scaling" onchange="interface-size" class="small">
+                                                <option value="0" selected>System</option>
+                                                <option value="2" selected>0.5x</option>
+                                                <option value="3" selected>0.75x</option>
+                                                <option value="4" selected>1x</option>
+                                                <option value="5" selected>1.25x</option>
+                                                <option value="6" selected>1.5x</option>
+                                                <option value="7" selected>1.75x</option>
+                                                <option value="8" selected>2x</option>
+                                                <option value="9" selected>2.25x</option>
+                                                <option value="10" selected>2.5x</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Gameplay -->
+                        <div class="settings-group">
+                            <h3><str string-id="776">Gameplay</str></h3>
+                            <table class="main">
+                                <tbody>
+                                    <tr>
+                                        <td><str string-id="772">Targeting</str></td>
+                                        <td>
+                                            <input name="target" id="target-1" type="radio" value="0" data-checked="interface.targeting" onchange="interface-target"/>
+                                            <label for="target-1"><str string-id="773">1st click: Target, 2nd click: Attack</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input name="target" id="target-2" type="radio" value="1" data-checked="interface.targeting" onchange="interface-target"/>
+                                            <label for="target-2"><str string-id="775">1 click: Target and Attack</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mode</td>
+                                        <td>
+                                            <input name="gameplay" id="gameplay-1" type="radio" data-checked="interface.gameplay" value="0" onchange="interface-gameplay"/>
+                                            <label for="gameplay-1"><str string-id="777">Normal Mode</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input name="gameplay" id="gameplay-2" type="radio" data-checked="interface.gameplay" value="1" onchange="interface-gameplay"/>
+                                            <label for="gameplay-2"><str string-id="778">Legacy Mode</str></label>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Block -->
+                        <div class="settings-group">
+                            <h3><str string-id="784">Block</str></h3>
+                            <table class="sub">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <input id="block-whisper" type="checkbox" data-checked="interface.block_whisper" onchange="interface-block"/>
+                                            <label for="block-whisper"><str string-id="779">Whisper</str></label>
+                                        </td>
+                                        <td>
+                                            <input id="block-friend" type="checkbox" data-checked="interface.block_friend" onchange="interface-block"/>
+                                            <label for="block-friend"><str string-id="780">Friend</str></label>
+                                        </td>
+                                        <td>
+                                            <input id="block-trade" type="checkbox" data-checked="interface.block_trade" onchange="interface-block"/>
+                                            <label for="block-trade"><str string-id="781">Trade</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input id="block-party" type="checkbox" data-checked="interface.block_party" onchange="interface-block"/>
+                                            <label for="block-party"><str string-id="782">Party</str></label>
+                                        </td>
+                                        <td>
+                                            <input id="block-message" type="checkbox" data-checked="interface.block_message" onchange="interface-block"/>
+                                            <label for="block-message"><str string-id="783">Message</str></label>
+                                        </td>
+                                        <td>
+                                            <input id="block-pat-ride" type="checkbox" data-checked="interface.block_ride" onchange="interface-block"/>
+                                            <label for="block-pat-ride"><str string-id="410">PAT Ride</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input id="block-group" type="checkbox" data-checked="interface.block_group" onchange="interface-block"/>
+                                            <label for="block-group"><str string-id="253">Group</str></label>
+                                        </td>
+                                        <td>
+                                            <input id="block-clan" type="checkbox" data-checked="interface.block_clan" onchange="interface-block"/>
+                                            <label for="block-clan"><str string-id="36">Clan</str></label>
+                                        </td>
+                                        <td>
+                                            <input id="block-duel" type="checkbox" data-checked="interface.block_duel" onchange="interface-block"/>
+                                            <label for="block-duel"><str string-id="1378">Duel</str></label>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Hotbar -->
+                        <div class="settings-group">
+                            <h3>Hotbar</h3>
+                            <table class="main">
+                                <tbody>
+                                    <tr>
+                                        <td>1st Hotbar</td>
+                                        <td>
+                                            <table class="sub">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <input id="show-1st-hotbar" type="checkbox" data-checked="interface.show_1st_hotbar" onchange="interface-hotbar"/>
+                                                            <label for="show-1st-hotbar"><str string-id="786">Show</str></label>
+                                                        </td>
+                                                        <td>
+                                                            <input id="lock-1st-hotbar" type="checkbox" data-checked="interface.lock_1st_hotbar" onchange="interface-hotbar"/>
+                                                            <label for="lock-1st-hotbar"><str string-id="407">Lock</str></label>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2nd Hotbar</td>
+                                        <td>
+                                            <table class="sub">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <input id="show-2nd-hotbar" type="checkbox" data-checked="interface.show_2nd_hotbar" onchange="interface-hotbar"/>
+                                                            <label for="show-2nd-hotbar"><str string-id="786">Show</str></label>
+                                                        </td>
+                                                        <td>
+                                                            <input id="lock-2nd-hotbar" type="checkbox" data-checked="interface.lock_2nd_hotbar" onchange="interface-hotbar"/>
+                                                            <label for="lock-2nd-hotbar"><str string-id="407">Lock</str></label>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Display & Names -->
+                        <details>
+                            <summary>Display</summary>
+                            <table class="main">
+                                <tbody>
+                                    <tr>
+                                        <td>Quest Tracker</td>
+                                        <td>
+                                            <table>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <input id="show-quest-tracker" type="checkbox" data-checked="interface.show_quest_tracker" onchange="interface-show-quest-tracker"/>
+                                                            <label for="show-quest-tracker"><str string-id="786">Show</str></label>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><str string-id="1449">Proximity Filter</str></td>
+                                        <td>
+                                            <input id="shortcut-proximity" type="checkbox" data-checked="interface.shortcut_proximity" onchange="interface-shortcuts"/>
+                                            <div class="tooltip">
+                                                <label for="shortcut-proximity"><str string-id="1450">Proximity Filter</str></label>
+                                                <span class="tooltiptext"><str string-id="1451">Fades chars near NPCs and Shops to improve visibility.</str></span>
+                                            </div>
+                                            <table data-if="interface.shortcut_proximity" class="shortcut-sub" style="margin-top: 4dp">
+                                                <tbody>
+                                                    <tr class="shortcut-sub">
+                                                        <td>
+                                                            <input id="shortcut-proximity-alt" type="checkbox" data-checked="interface.shortcut_proximity_alt" onchange="interface-shortcuts"/>
+                                                            <label for="shortcut-proximity-alt"><str string-id="1452">Enable only when [ALT] is held</str></label>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="shortcut-sub">
+                                                        <td>
+                                                            <input id="shortcut-proximity-shop" type="checkbox" data-checked="interface.shortcut_proximity_shop" onchange="interface-shortcuts"/>
+                                                            <label for="shortcut-proximity-shop"><str string-id="1453">Fades chars near Personal Stores</str></label>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Icons</td>
+                                        <td>
+                                            <input id="show-element-icon" type="checkbox" data-checked="interface.show_element_icon" onchange="interface-show-element-icon"/>
+                                            <label for="show-element-icon"><str string-id="1446">Show elements on item icons</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input id="show-element-icon-skills" type="checkbox" data-checked="interface.show_element_icon_skills" onchange="interface-show-element-icon-skills"/>
+                                            <label for="show-element-icon-skills"><str string-id="1447">Show elements on skill icons</str></label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Character Names</td>
+                                        <td>
+                                            <table class="sub">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <select data-attrif-disabled="!interface.show_avatar_names" data-value="interface.font_size_character_names" onchange="interface-size" class="small">
+                                                                <option value="0" selected>Small</option>
+                                                                <option value="1" selected>Medium</option>
+                                                                <option value="2" selected>Large</option>
+                                                            </select>
+                                                        </td>
+                                                        <td>
+                                                            <div class="tooltip">
+                                                                <input id="show-avatar-names" type="checkbox" data-checked="interface.show_avatar_names" onchange="interface-show-avatar-names"/>
+                                                                <label for="show-avatar-names"><str string-id="786">Show</str></label>
+                                                                <span class="tooltiptext"><fc_yellow>[Alt]</fc_yellow> + <fc_yellow>[Z]</fc_yellow></span>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>NPC Names</td>
+                                        <td>
+                                            <select data-value="interface.font_size_npc_names" onchange="interface-size" class="small">
+                                                <option value="0" selected>Small</option>
+                                                <option value="1" selected>Medium</option>
+                                                <option value="2" selected>Large</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monster Names</td>
+                                        <td>
+                                            <select data-value="interface.font_size_monster_names" onchange="interface-size" class="small">
+                                                <option value="0" selected>Small</option>
+                                                <option value="1" selected>Medium</option>
+                                                <option value="2" selected>Large</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Developer Settings</td>
+                                        <td>
+                                            <input id="enable-ui-tools" type="checkbox" data-checked="interface.enable_ui_tools" onchange="interface-enable-ui-tools"/>
+                                            <div class="tooltip">
+                                                <label for="enable-ui-tools"><str string-id="1455">Enable UI tools</str></label>
+                                                <span class="tooltiptext"><str string-id="1456">Enables developer tools for UI development</str></span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </details>
+
+                    </form>
+                </div>
+            </panel>
+
+            <!-- ===================== GAME ===================== -->
+            <tab class="default"><str string-id="1366">Game</str></tab>
+            <panel class="content-box">
+                <div class="options-panel" data-model="options-data">
+
+                    <!-- Controls -->
+                    <div class="settings-group">
+                        <h3>Controls</h3>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td><str string-id="1370">Analog Sensitivity</str></td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="1" max="101" data-value="game.gamepad_sensitivity" onchange="game-sensitivity" style="flex: 1"/>
+                                            <label class="slider-value">{{game.gamepad_sensitivity}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><str string-id="470">Smoothing</str></td>
+                                    <td>
+                                        <div class="slider-row">
+                                            <input type="range" min="1" max="200" data-value="video.smoothing" onchange="smoothing" style="flex: 1"/>
+                                            <label class="slider-value">{{video.smoothing}}</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="disable-wasd" type="checkbox" data-checked="game.disable_wasd" onchange="game-disablewasd"/>
+                                        <label for="disable-wasd"><str string-id="1372">Disable WASD</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="enable-gamepad" type="checkbox" data-checked="game.enable_gamepad" onchange="game-enablegamepad"/>
+                                        <label for="enable-gamepad"><str string-id="1368">Enable Gamepad</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="enable-gamepad-vibration" type="checkbox" data-checked="game.gamepad_vibration" onchange="game-vibration"/>
+                                        <label for="enable-gamepad-vibration"><str string-id="1369">Enable Gamepad Vibration</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="disable-camera-shake" type="checkbox" data-checked="game.disable_camera_shake" onchange="game-disable-camera-shake"/>
+                                        <label for="disable-camera-shake">Disable camera shake</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Gameplay -->
+                    <div class="settings-group">
+                        <h3><str string-id="776">Gameplay</str></h3>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="item-name" type="checkbox" data-checked="game.show_item_name" onchange="game-itemname"/>
+                                        <label for="item-name"><str string-id="1367">Show dropped item name</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="pickup-status" type="checkbox" data-checked="game.show_item_status" onchange="game-itemstatus"/>
+                                        <label for="pickup-status"><str string-id="1371">Show item pickup status</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="hide-shop-names" type="checkbox" data-checked="game.hide_shop_names" onchange="game-hideshopnames"/>
+                                        <label for="hide-shop-names"><str string-id="1373">Hide shop names</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="show-shop-viewed" type="checkbox" data-checked="game.show_shop_viewed" onchange="game-shopviewed"/>
+                                        <label for="show-shop-viewed"><str string-id="1374">Show shop viewed</str></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="auto-accept-res" type="checkbox" data-checked="interface.auto_accept_res" onchange="interface-auto-accept-res"/>
+                                        <label for="auto-accept-res">Automatically accept Resurrection</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="target-enemy-summon" type="checkbox" data-checked="game.target_enemy_summon" onchange="game-target-enemy-summon"/>
+                                        <label for="target-enemy-summon">Target Enemy Summons</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="enable-avatar-menu" type="checkbox" data-checked="game.avatar_menu" onchange="game-avatarmenu"/>
+                                        <label for="enable-avatar-menu">Enable avatar menu</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="show-self-effects" type="checkbox" data-checked="game.show_self_effects" onchange="game-show-self-effects"/>
+                                        <label for="show-self-effects">Show self effects</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="show-other-effects" type="checkbox" data-checked="game.show_other_effects" onchange="game-show-other-effects"/>
+                                        <label for="show-other-effects">Show other players effects</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="skip-planet-cutscene" type="checkbox" data-checked="game.skip_planet_cutscene" onchange="game-skip-planet-cutscene"/>
+                                        <label for="skip-planet-cutscene">Skip planet cutscene.</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Integration -->
+                    <div class="settings-group">
+                        <h3>Integration</h3>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="enable-discord-integration" type="checkbox" data-checked="game.enable_discord_integration" onchange="game-enable-discord-integration"/>
+                                        <label for="enable-discord-integration">Enable Discord integration (restart required)</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="screenshot-enabled" type="checkbox" data-checked="video.screenshot_enabled" onchange="screenshot-enabled"/>
+                                        <label for="screenshot-enabled"><str string-id="1448">Enable Screenshots</str></label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </panel>
+
+            <!-- ===================== KEY BINDINGS ===================== -->
+            <tab class="default">Key Bindings</tab>
+            <panel class="content-box">
+                <div class="options-panel" data-model="options-data">
+
+                    <details open>
+                        <summary>Movement</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Primary</td><td>Secondary</td></tr></thead>
+                            <tr data-for="row : kb_movement">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 0)">{{row.primary_label}}</button></td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 1)">{{row.secondary_label}}</button></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details open>
+                        <summary>Combat / Actions</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Primary</td><td>Secondary</td></tr></thead>
+                            <tr data-for="row : kb_combat">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 0)">{{row.primary_label}}</button></td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 1)">{{row.secondary_label}}</button></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Window Shortcuts</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Primary</td><td>Secondary</td></tr></thead>
+                            <tr data-for="row : kb_ui">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 0)">{{row.primary_label}}</button></td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 1)">{{row.secondary_label}}</button></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Camera</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Primary</td><td>Secondary</td></tr></thead>
+                            <tr data-for="row : kb_camera">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 0)">{{row.primary_label}}</button></td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 1)">{{row.secondary_label}}</button></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Quickbar One</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Primary</td><td>Secondary</td></tr></thead>
+                            <tr data-for="row : kb_quickbar">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 0)">{{row.primary_label}}</button></td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 1)">{{row.secondary_label}}</button></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Quickbar Two</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Primary</td><td>Secondary</td></tr></thead>
+                            <tr data-for="row : kb_quickbar_ext">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 0)">{{row.primary_label}}</button></td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 1)">{{row.secondary_label}}</button></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Quickbar Switching</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Primary</td><td>Secondary</td></tr></thead>
+                            <tr data-for="row : kb_quickbar_pages">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 0)">{{row.primary_label}}</button></td>
+                                <td><button class="default" data-event-click="keybind_start(row.action_id, 1)">{{row.secondary_label}}</button></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <div class="button-row" style="justify-content: center; margin-top: 8dp;">
+                        <button class="default" data-event-click="keybind_reset_defaults()">Reset to Defaults</button>
+                    </div>
+
+                </div>
+            </panel>
+
+            <!-- ===================== GAMEPAD ===================== -->
+            <tab class="default">Gamepad</tab>
+            <panel class="content-box">
+                <div class="options-panel" data-model="options-data">
+
+                    <div class="settings-group">
+                        <h3>Layer Modifiers</h3>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Button</td><td></td></tr></thead>
+                            <tr>
+                                <td>Layer 1</td>
+                                <td><button class="default" style="width: 180dp" data-event-click="gp_layer_rebind(1)">{{gp_layer1_key}}</button></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Layer 2</td>
+                                <td><button class="default" style="width: 180dp" data-event-click="gp_layer_rebind(2)">{{gp_layer2_key}}</button></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Sticks</h3>
+                        <table class="main">
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="gp-swap-sticks" type="checkbox" data-checked="game.swap_sticks" onchange="game-swap-sticks"/>
+                                        <label for="gp-swap-sticks">Swap left/right sticks (walking ↔ camera)</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="gp-invert-camera-y" type="checkbox" data-checked="game.invert_right_y" onchange="game-invert-right-y"/>
+                                        <label for="gp-invert-camera-y">Invert camera Y axis</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <details open>
+                        <summary>Combat / Actions</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Button</td><td></td></tr></thead>
+                            <tr data-for="row : gp_combat">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="gp_bind_start(row.action_id)">{{row.label}}</button></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Window Shortcuts</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Button</td><td></td></tr></thead>
+                            <tr data-for="row : gp_ui">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="gp_bind_start(row.action_id)">{{row.label}}</button></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Quickbar (Layer 1: {{gp_layer1_key}})</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Button</td><td></td></tr></thead>
+                            <tr data-for="row : gp_quickbar_l1">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="gp_quickbar_bind_start(row.action_id, 1)">{{row.label}}</button></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Quickbar (Layer 2: {{gp_layer2_key}})</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Button</td><td></td></tr></thead>
+                            <tr data-for="row : gp_quickbar_l2">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="gp_quickbar_bind_start(row.action_id, 2)">{{row.label}}</button></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary>Quickbar (Layer 1 + Layer 2)</summary>
+                        <table class="keybind-table">
+                            <thead><tr><td></td><td>Button</td><td></td></tr></thead>
+                            <tr data-for="row : gp_quickbar_l1l2">
+                                <td>{{row.display_name}}</td>
+                                <td><button class="default" data-event-click="gp_quickbar_bind_start(row.action_id, 3)">{{row.label}}</button></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </details>
+
+                    <div class="button-row" style="justify-content: center; margin-top: 8dp;">
+                        <button class="default" data-event-click="gp_reset_defaults()">Reset to Defaults</button>
+                    </div>
+
+                </div>
+            </panel>
+
+            <!-- ===================== CHAT ===================== -->
+            <tab id="chat-options-tab" class="default">Chat</tab>
+            <panel class="content-box">
+                <div id="chat-options-panel" class="options-panel" data-model="chat-box">
+
+                    <div>
+
+                        <!-- Chat Settings -->
+                        <div class="settings-group">
+                            <h3>Chat Settings</h3>
+                            <table class="main">
+                                <tr>
+                                    <td>
+                                        <label id="font-size">Font Size</label>
+                                    </td>
+                                    <td>
+                                        <input id="font-size" type="range" min="4" max="15" data-value="font_size" data-event-change="font_size_changed()" class="big" onchange="" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="show-timestamps" type="checkbox" data-checked="show_message_timestamps" data-event-change="show_message_timestamps_changed()" />
+                                        <label for="show-timestamps">Show message timestamps</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <div class="tooltip">
+                                            <input id="retain-focus-after-send" type="checkbox" data-checked="retain_focus_after_send" />
+                                            <label for="retain-focus-after-send">Retain input focus after sending messages</label>
+                                            <span class="tooltiptext" style="left: 0">If this option is enabled, after sending a message you will be able to continue to type another message.</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Chat Box Tabs -->
+                        <div class="settings-group">
+                            <h3>Chat Box Tabs</h3>
+                            <div style="display: flex; font-effect: outline(1dp black); flex-direction: row; width: 100%; align-items: flex-start; flex-wrap: wrap;">
+                                <button class="default" data-for="tabs" data-class-selected="tab_index == it_index" data-event-click="tab_index = it_index; current_tab_changed()" style="min-width: 5dp;">{{it.name}}</button>
+                                <button class="default" style="min-width: 5dp;" data-event-click="add_tab()">+</button>
+                            </div>
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 150dp;">Name</td>
+                                        <td><input id="tab-name" type="text" data-value="tabs[tab_index].name" style="width: 100%;" maxlength="30" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 150dp;">Send Message Type</td>
+                                        <td>
+                                            <select style="width:150dp;" data-value="tabs[tab_index].default_input_type" data-event-change="default_input_type_changed()">
+                                                <option value="-1">Do not change</option>
+                                                <option value="0">Chat</option>
+                                                <option value="1">"Whisper</option>
+                                                <option value="2">!Shout</option>
+                                                <option value="3">#Party</option>
+                                                <option value="4">@Clan</option>
+                                                <option value="5">~Group</option>
+                                                <option value="6">$Trade</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br />
+                            <div class="checkbox-grid">
+                                <span><input id="filter-chat" type="checkbox" data-checked="tabs[tab_index].filter.chat" data-event-change="tab_filter_changed()" /><label for="filter-chat">Chat</label></span>
+                                <span><input id="filter-shout" type="checkbox" data-checked="tabs[tab_index].filter.shout" data-event-change="tab_filter_changed()" /><label for="filter-shout">Shout</label></span>
+                                <span><input id="filter-whisper" type="checkbox" data-checked="tabs[tab_index].filter.whisper" data-event-change="tab_filter_changed()" /><label for="filter-whisper">Whisper</label></span>
+                                <span><input id="filter-trade" type="checkbox" data-checked="tabs[tab_index].filter.trade" data-event-change="tab_filter_changed()" /><label for="filter-trade">Trade</label></span>
+                                <span><input id="filter-party" type="checkbox" data-checked="tabs[tab_index].filter.party" data-event-change="tab_filter_changed()" /><label for="filter-party">Party</label></span>
+                                <span><input id="filter-group" type="checkbox" data-checked="tabs[tab_index].filter.group" data-event-change="tab_filter_changed()" /><label for="filter-group">Group</label></span>
+                                <span><input id="filter-clan" type="checkbox" data-checked="tabs[tab_index].filter.clan" data-event-change="tab_filter_changed()" /><label for="filter-clan">Clan</label></span>
+                                <span><input id="filter-quest" type="checkbox" data-checked="tabs[tab_index].filter.quest" data-event-change="tab_filter_changed()" /><label for="filter-quest">Quest</label></span>
+                                <span><input id="filter-system" type="checkbox" data-checked="tabs[tab_index].filter.system" data-event-change="tab_filter_changed()" /><label for="filter-system">System</label></span>
+                                <span class="wide"><input id="filter-clan-notification" type="checkbox" data-checked="tabs[tab_index].filter.clan_notification" data-event-change="tab_filter_changed()" /><label for="filter-clan-notification">Clan Notifications</label></span>
+                                <span class="wide"><input id="filter-social-notification" type="checkbox" data-checked="tabs[tab_index].filter.social_notification" data-event-change="tab_filter_changed()" /><label for="filter-social-notification">Social Notifications</label></span>
+                            </div>
+                            <div class="button-row">
+                                <button class="default" style="min-width: 5dp;" data-event-click="delete_tab()">Delete Tab</button>
+                            </div>
+                        </div>
+
+                        <!-- System Tab -->
+                        <div class="settings-group">
+                            <h3>System Tab</h3>
+                            <input id="show-system-tab" type="checkbox" data-checked="show_system_tab" />
+                            <label for="show-system-tab">Show System Tab</label>
+
+                            <h3 style="margin-top: 6dp">System Tab Filter</h3>
+                            <div class="checkbox-grid">
+                                <span><input id="s-filter-chat" type="checkbox" data-checked="system_tab_filter.chat" data-event-change="system_tab_filter_changed()" /><label for="s-filter-chat">Chat</label></span>
+                                <span><input id="s-filter-shout" type="checkbox" data-checked="system_tab_filter.shout" data-event-change="system_tab_filter_changed()" /><label for="s-filter-shout">Shout</label></span>
+                                <span><input id="s-filter-whisper" type="checkbox" data-checked="system_tab_filter.whisper" data-event-change="system_tab_filter_changed()" /><label for="s-filter-whisper">Whisper</label></span>
+                                <span><input id="s-filter-trade" type="checkbox" data-checked="system_tab_filter.trade" data-event-change="system_tab_filter_changed()" /><label for="s-filter-trade">Trade</label></span>
+                                <span><input id="s-filter-party" type="checkbox" data-checked="system_tab_filter.party" data-event-change="system_tab_filter_changed()" /><label for="s-filter-party">Party</label></span>
+                                <span><input id="s-filter-group" type="checkbox" data-checked="system_tab_filter.group" data-event-change="system_tab_filter_changed()" /><label for="s-filter-group">Group</label></span>
+                                <span><input id="s-filter-clan" type="checkbox" data-checked="system_tab_filter.clan" data-event-change="system_tab_filter_changed()" /><label for="s-filter-clan">Clan</label></span>
+                                <span><input id="s-filter-quest" type="checkbox" data-checked="system_tab_filter.quest" data-event-change="system_tab_filter_changed()" /><label for="s-filter-quest">Quest</label></span>
+                                <span><input id="s-filter-system" type="checkbox" data-checked="system_tab_filter.system" data-event-change="system_tab_filter_changed()" /><label for="s-filter-system">System</label></span>
+                                <span class="wide"><input id="s-filter-clan-notification" type="checkbox" data-checked="system_tab_filter.clan_notification" data-event-change="system_tab_filter_changed()" /><label for="s-filter-clan-notification">Clan Notifications</label></span>
+                                <span class="wide"><input id="s-filter-social-notification" type="checkbox" data-checked="system_tab_filter.social_notification" data-event-change="system_tab_filter_changed()" /><label for="s-filter-social-notification">Social Notifications</label></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Chat Bubbles -->
+                    <div class="settings-group">
+                        <h3>Chat Bubbles</h3>
+                        <input id="show-chat-bubbles" type="checkbox" data-checked="show_chat_bubbles" />
+                        <label for="show-chat-bubbles">Show Chat Bubbles</label>
+
+                        <h3 style="margin-top: 6dp">Chat Bubble Filter</h3>
+                        <div class="checkbox-grid">
+                            <span>
+                                <input id="b-filter-chat" type="checkbox" data-checked="chat_bubble_filter.chat" />
+                                <label for="b-filter-chat">Chat</label>
+                            </span>
+                            <span>
+                                <input id="b-filter-shout" type="checkbox" data-checked="chat_bubble_filter.shout"/>
+                                <label for="b-filter-shout">Shout</label>
+                            </span>
+                            <span>
+                                <input id="b-filter-party" type="checkbox" data-checked="chat_bubble_filter.party" />
+                                <label for="b-filter-party">Party</label>
+                            </span>
+                            <span>
+                                <input id="b-filter-group" type="checkbox" data-checked="chat_bubble_filter.group" />
+                                <label for="b-filter-group">Group</label>
+                            </span>
+                            <span>
+                                <input id="b-filter-clan" type="checkbox" data-checked="chat_bubble_filter.clan" />
+                                <label for="b-filter-clan">Clan</label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 4dp;">
+                        <button class="default" style="min-width: 5dp;" data-event-click="reset_default()">Reset chat settings to default</button>
+                    </div>
+
+                </div>
+            </panel>
+        </tabset>
+    </body>
+</rml>

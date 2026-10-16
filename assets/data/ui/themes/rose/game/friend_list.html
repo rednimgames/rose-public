@@ -1,0 +1,103 @@
+<rml>
+    <head>
+        <title>Community</title>
+
+        <link type="text/template" href="../templates/window-resizeable.html" />
+
+        <style>
+            #game-friend-list
+            {
+                width: 300dp;
+                height: 380dp;
+                min-width: 280dp;
+                min-height: 200dp;
+            }
+
+            listbox {
+                padding-right: 15dp;
+            }
+
+            listbox-item {
+                padding: 4dp;
+            }
+
+            button.default {
+                min-width: 110dp;
+            }
+
+            tabset {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            tab.default {
+                min-width: 0dp;
+                flex: 1;
+                box-sizing: border-box;
+            }
+
+            tabset > panels {
+                flex: 1;
+            }
+        </style>
+    </head>
+
+    <body id="game-friend-list" template="window-resizeable">
+        <tabset id="community-tabs">
+            <tab class="default" id="friends-tab">Friends</tab>
+            <panel>
+                <div data-model="friend-list" style="width: 100%; height: 100%; display: flex; flex-direction: column;">
+                    <div style="flex: 1" class="content-box">
+                        <div style="width: 100%; height: 100%; overflow: hidden auto;">
+                            <listbox id="friend-list">
+                                <listbox-item
+                                    data-for="friend : friends"
+                                    data-attr-value="friend.name"
+                                    ondblclick="mail_or_message_friend"
+                                    style="display: flex; flex-direction: row; column-gap: 4dp; width: 100%; height: 20dp">
+                                    <img data-attr-sprite="(friend.status == 8 || friend.status == 10 || friend.status == 80 || friend.status == 81) ? 'clan-member-offline' : 'clan-member-online'" />
+                                    <span style="flex: 1">{{friend.name}}</span>
+                                    <span><str data-attr-friend-status="friend.status" /></span>
+                                </listbox-item>
+                            </listbox>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: row;">
+                        <div style="width: 110dp">
+                            <button class="default" onclick="add_friend">Add Friend</button>
+                            <button class="default" onclick="delete_friend">Delete Friend</button>
+                        </div>
+                        <div style="flex: 1"></div>
+                        <div style="width: 110dp">
+                            <button class="default" onclick="mail_or_message_friend">Message</button>
+                        </div>
+                    </div>
+            </div>
+            </panel>
+            <tab class="default" id="ignore-tab">Ignore</tab>
+            <panel>
+                <div data-model="ignore-list" style="width: 100%; height: 100%; display: flex; flex-direction: column;">
+                    <div style="flex: 1" class="content-box">
+                        <div style="width: 100%; height: 100%; overflow: hidden auto;">
+                            <listbox id="ignore-list">
+                                <listbox-item
+                                    data-for="ignore : ignore_list"
+                                    data-attr-value="ignore.name"
+                                    style="display: flex; flex-direction: row; column-gap: 4dp; width: 100%; height: 20dp"
+                                >
+                                    <span>{{ignore.name}}</span>
+                                </listbox-item>
+                            </listbox>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column;">
+                        <button class="default" onclick="add_ignore">Add Ignore</button>
+                        <button class="default" onclick="delete_ignore">Delete Ignore</button>
+                    </div>
+                </div>
+            </panel>
+        </tabset>
+    </body>
+</rml>

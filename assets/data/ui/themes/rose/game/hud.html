@@ -1,0 +1,174 @@
+<rml>
+
+    <head>
+        <title></title>
+        <link type="text/template" href="../templates/window-box.html" />
+        <link type="text/template" href="../templates/elements/gauge.html" />
+        <link type="text/rcss" href="../styles/spritesheet_itemicon.css" />
+
+        <style>
+            body {
+                margin: 5dp;
+            }
+
+            .window-title {
+                font-size: 12dp;
+            }
+
+            #window-title-text {
+                padding-top: 2dp;
+            }
+
+            .window-fixed-size {
+                padding-top: 20dp;
+            }
+
+            #state-icon-container { margin-top: 5dp; width: 195dp; }
+            .hud-status-row { display: flex; flex-wrap: wrap; }
+            .hud-status-icon { display: inline-block; width: 20dp; height: 20dp; margin: 0 1dp 1dp 0; flex-shrink: 0; }
+            .hud-status-icon img { width: 20dp; height: 20dp; pointer-events: none; }
+            .hud-status-icon.blink { opacity: 0.25; }
+            .hud-status-icon.inactive img { image-color: rgb(255, 0, 0); }
+            .hud-status-icon.warning img { image-color: rgb(255, 180, 180); }
+
+            #window-content.content {
+                padding: 1dp 2dp 1dp 1dp;
+                display: flex;
+                flex-direction: column;
+            }
+
+            span.marker {
+                position: absolute;
+            }
+
+            div.footer {
+                flex: 2;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                margin: 2dp 2dp 0 2dp;
+                font-size: 12dp;
+            }
+
+            div.footer>span.left {
+                flex-grow: 1;
+                text-align: left;
+                font-weight: 800;
+            }
+
+            div.footer>span.right {
+                flex-grow: 1;
+                text-align: right;
+            }
+
+            b.weight,
+            span.level {
+                color: yellow;
+            }
+
+            @keyframes low {
+                from {
+                    color: red;
+                }
+
+                to {
+                    color: white;
+                }
+            }
+
+            gauge.low-value-animation {
+                animation: 1.5s cubic-in-out infinite alternate low;
+            }
+
+            div.container {
+                flex: 2;
+                display: flex;
+            }
+
+            div.hud {
+                width: 195dp;
+            }
+
+            div.pat-fuel {
+                display: flex;
+                height: 100%;
+                flex-direction: column;
+                justify-content: flex-end;
+                margin-left: 5dp;
+            }
+
+            .fuel-container {
+                height: 100%;
+            }
+
+            .tooltip .tooltiptext {
+                background: rgba(0, 0, 0, 200);
+                min-width: 50dp;
+                width: 80dp;
+                left: 100%;
+                bottom: 50dp;
+            }
+        </style>
+    </head>
+
+    <body id="hud" onclick="self-target">
+        <handle data-model="character" class="window-title" style="cursor: default" id="window-title-text">{{name}}</handle>
+        <div class="container">
+            <div class="hud" data-model="character">
+                <div class="window-fixed-size">
+                    <div id="window-content" class="content">
+                        <!-- HP Gauge -->
+                        <gauge id="health" class="horizontal-lg-lg red"
+                            data-class-low-value-animation="health_percent <= 20" data-attr-gvalue="health"
+                            data-attr-gmax="max_health">
+                            <template src="gauge-info-vmp" />
+                        </gauge>
+
+                        <!-- MP Gauge -->
+                        <gauge id="mana" class="horizontal-lg-lg blue"
+                            data-class-low-value-animation="mana_percent <= 20" data-attr-gvalue="mana"
+                            data-attr-gmax="max_mana">
+                            <template src="gauge-info-vmp" />
+                        </gauge>
+
+                        <!-- Exp Gauge -->
+                        <gauge id="exp" class="horizontal-sm-lg yellow" data-attr-gvalue="experience"
+                            data-attr-gmax="max_experience">
+                            <span class="marker"><img sprite="gauge-bg-sm-lg-markers" /></span>
+                            <span><label id="percent" />%</span>
+                        </gauge>
+                    </div>
+
+                    <div class="footer">
+                        <span class="left">
+                            <span class="level">{{level}} </span>
+                            <span class="job">
+                                <str data-attr-job-name="job">Visitor</str>
+                            </span>
+                        </span>
+                        <span class="right">
+                            <str string-id="107">Weight</str>: <b class="weight">{{weight_percent}}%</b>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- PAT Fuel --->
+            <div onclick="ignore" data-model="pat">
+                <div class="pat-fuel">
+                    <gauge data-if="show" id="fuel" class="horizontal-sm-md green" data-attr-gvalue="fuel"
+                        data-attr-gmax="max_fuel">
+                        <span><label id="percent" />%</span>
+                    </gauge>
+                </div>
+            </div>
+        </div>
+
+        <!-- State Icons -->
+        <div id="state-icon-container" onclick="ignore" data-model="hud-statuses">
+            <div class="hud-status-row" data-for="group : groups" data-if="group.statuses.size > 0">
+                <span class="hud-status-icon" data-for="status : group.statuses" data-class-blink="status.blink" data-class-inactive="!status.active" data-class-warning="status.is_warning" data-attr-hud-status="status.index"><img data-attr-sprite="status.sprite"/></span>
+            </div>
+        </div>
+    </body>
+</rml>

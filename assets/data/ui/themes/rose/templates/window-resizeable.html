@@ -1,0 +1,34 @@
+<!-- A window that is moveable and sizeable. -->
+<template name="window-resizeable" content="window-content">
+    <head>
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/html.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/spritesheet_elementicon.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/spritesheet_glassui.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/spritesheet_gauge.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/spritesheet_icons.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/spritesheet_stateicon.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/spritesheet_targetmark.css" />
+
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/button.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/colors.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/details.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/gauge.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/input.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/label.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/listbox.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/scrollbar.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/tab.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/tooltip.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/video.css" />
+        <link type="text/rcss" href="/data/ui/themes/rose/styles/window.css" />
+    </head>
+
+    <body class="window-resizeable">
+        <handle class="window-title" move_target="#document" id="window-title-text"></handle>
+        <button class="window-title-close" onclick="close"></button>
+
+        <div id="window-content"></div>
+
+        <handle size_target="#document" class="window-resize-handle"></handle>
+    </body>
+</rml>
