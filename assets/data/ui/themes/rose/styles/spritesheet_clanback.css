@@ -1,5 +1,5 @@
 @spritesheet clanback-0 {
-    src: /3ddata/control/res/clanback.dds;
+    src: /3ddata/control/res/clanback.dds?filter=point;
     clanback-0: 0px 0px 20px 20px;
     clanback-1: 20px 0px 20px 20px;
     clanback-2: 40px 0px 20px 20px;

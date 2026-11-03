@@ -10,10 +10,14 @@
 
         <style>
             #game-clan {
-                width: 800dp;
-                min-width: 800dp;
-                height: 480dp;
-                min-height: 480dp;
+                width: 460dp;
+                min-width: 460dp;
+                height: 320dp;
+                min-height: 320dp;
+            }
+
+            #game-clan #window-content {
+                font-size: 13dp;
             }
 
             .header {
@@ -31,8 +35,18 @@
                 flex-direction: column;
             }
 
+            #clan-tabs > tabs {
+                flex-shrink: 0;
+            }
+
             panels {
                 flex: 1;
+                min-height: 0;
+            }
+
+            panel {
+                display: block;
+                height: 100%;
             }
 
             td {
@@ -58,7 +72,7 @@
             }
 
             .clan-info > tr {
-                padding: 2dp;
+                padding: 1dp;
             }
 
             listbox-item {
@@ -77,9 +91,33 @@
                 color: yellow;
             }
 
-            tab.default {
-                padding-left: 25dp;
-                padding-right: 25dp;
+            button.default {
+                min-width: 72dp;
+                height: 24dp;
+                padding: 0dp 5dp;
+                line-height: 22dp;
+                font-size: 13dp;
+            }
+
+            .clan-info label.text {
+                padding: 1dp 3dp;
+                word-break: break-word;
+            }
+
+            .clan-self {
+                position: relative;
+            }
+
+            .clan-self > b {
+                display: block;
+                min-height: 24dp;
+                padding-right: 76dp;
+            }
+
+            .clan-leave {
+                position: absolute;
+                top: 4dp;
+                right: 4dp;
             }
 
             listbox {
@@ -89,6 +127,48 @@
             listbox-item {
                 display: table-row;
                 cursor: hand;
+            }
+            listbox-item > td:not(.clan-member-icon) {
+                position: relative;
+                box-sizing: border-box;
+                padding-right: 2dp;
+                height: 1.3em;
+                line-height: 1.3em;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+            .clan-member-text {
+                display: block;
+                height: 1.3em;
+                overflow: hidden;
+            }
+            .clan-member-tooltip {
+                display: inline-block;
+                visibility: hidden;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 100;
+                clip: none;
+                pointer-events: none;
+                width: auto;
+                max-width: 80vw;
+                padding: 5dp;
+                background: rgba(0, 0, 0, 240);
+                border: 1dp rgb(150, 150, 150);
+                border-radius: 3dp;
+                color: white;
+                white-space: nowrap;
+                text-overflow: clip;
+            }
+            listbox-item > td.text-truncated:hover .clan-member-tooltip {
+                visibility: visible;
+            }
+            .clan-member-contribution .clan-member-tooltip,
+            .clan-member-last-seen .clan-member-tooltip {
+                left: auto;
+                right: 0;
             }
             .clan-member
             {
@@ -105,47 +185,69 @@
                 cursor: hand;
             }
             .clan-member-icon {
-                width: 20dp;
+                width: 16dp;
                 height: 16dp;
             }
             .clan-member-name {
-                min-width: 150dp;
+                width: 84dp;
             }
             .clan-member-rank {
-                width: 110dp;
+                width: 50dp;
             }
             .clan-member-level {
-                width: 40dp;
+                width: 28dp;
             }
             .clan-member-job {
-                width: 80dp;
+                width: 55dp;
             }
             .clan-member-contribution {
-                width: 150dp;
+                width: 75dp;
             }
             .clan-member-last-seen {
-                width: 180dp;
+                width: 100dp;
             }
 
             .content-box {
                 margin: 2dp;
                 padding: 4dp;
-                padding-left: 6dp;
             }
         </style>
+        <script>
+            local function update_tooltip(event)
+                local cell = event.target_element
+                while cell and cell.tag_name ~= "td" do
+                    cell = cell.parent_node
+                end
+                if not cell then return end
+                local text = cell:QuerySelector(".clan-member-text")
+                if text then
+                    -- RmlUi lays out the remainder after an ellipsis on clipped lines.
+                    local truncated = text.scroll_height > text.client_height + 1
+                    if truncated then
+                        local tooltip = cell:QuerySelector(".clan-member-tooltip")
+                        local content = tooltip:QuerySelector(".clan-member-tooltip-content")
+                        -- Auto width is constrained by the column, so measure the unwrapped text.
+                        tooltip.style.width = tostring(content.offset_width) .. "px"
+                    end
+                    cell:SetClass("text-truncated", truncated)
+                end
+            end
+            document:AddEventListener("mouseover", update_tooltip)
+            document:AddEventListener("mousemove", update_tooltip)
+        </script>
     </head>
 
-    <body id="game-clan" template="window-resizeable">
+    <body open-sound="5" close-sound="4" id="game-clan" template="window-resizeable">
         <div data-model="clan" style="width: 100%; height: 100%">
-            <tabset>
-                <tab class="default"><str string-id="867" /></tab>
-                <panel>
+            <tabset id="clan-tabs" class="ui-tabset">
+                <tab id="clan-info-tab" class="ui-tab"><str string-id="867" /></tab>
+                <panel style="overflow: hidden auto">
                     <div style="display: flex; width:100%; height: 100%; flex-direction: column;">
                         <div style="flex: 1">
                             <div class="content-box" style="padding-bottom: 0dp">
                                 <table class="clan-info">
                                     <tr>
-                                        <td style="width: 150dp"><str string-id="861"/></td>
+                                        <td style="width: 126dp"><str string-id="861"/></td>
                                         <td><label class="text">{{name}}</label></td>
                                     </tr>
                                     <tr>
@@ -163,7 +265,7 @@
                                                 <clan-mark data-if="!is_editing_mark" data-attr-clan-id="id" data-attr-back="mark_back" data-attr-center="mark_center" data-attr-crc="mark_file_crc" />
                                                 <clan-mark data-if="is_editing_mark" id="clan-mark-preview" />
                                             </img>
-                                            <button class="default" style="min-width: 100dp;"
+                                            <button class="default"
                                                 data-if="can_update_mark(avatar_rank) && !is_editing_mark"
                                                 data-event-click="is_editing_mark = true"
                                                 onclick="edit_mark">Edit</button>
@@ -177,7 +279,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td style="height: 150dp">
+                                        <td style="height: 80dp">
                                             <div style="display: flex; flex-direction: column; height: 100%">
                                                 <div>Message of the Day</div>
                                                 <div style="flex: 1">&nbsp;</div>
@@ -195,39 +297,37 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <textarea style="width: 100%; height: 150dp" id="motd" maxlength="367" data-attrif-readonly="!is_editing_motd" data-value="motd_view"></textarea>
+                                            <textarea style="width: 100%; height: 80dp" id="motd" maxlength="367" data-attrif-readonly="!is_editing_motd" data-value="motd_view"></textarea>
                                         </td>
                                     </tr>
                                 </table>
                             </div>
 
-                            <div class="content-box" style="margin-top: 4dp;">
+                            <div class="content-box clan-self" style="margin-top: 4dp;">
                                 <b>{{avatar_name}}</b>
 
-                                <div style="display: flex; flex-direction: row; align-items: center; gap: 10dp">
-                                    <img data-attr-sprite="'clan-rank-' + avatar_rank" style="width: 40dp; height: 40dp" />
+                                <div style="display: flex; flex-direction: row; align-items: center; gap: 6dp">
+                                    <img data-attr-sprite="'clan-rank-' + avatar_rank" style="width: 32dp; height: 32dp" />
                                     <table class="clan-info" style="flex: 1">
                                         <tr>
-                                            <td style="width: 150dp"><str string-id="50"/></td>
+                                            <td style="width: 126dp"><str string-id="50"/></td>
                                             <td><label class="text"><str data-attr-clan-rank="avatar_rank" /></label></td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 150dp"><str string-id="1283"/></td>
+                                            <td style="width: 126dp"><str string-id="1283"/></td>
                                             <td><label class="text">{{format_number(avatar_contribution)}}</label></td>
                                         </tr>
                                     </table>
                                 </div>
 
-                                <div style="width: 100%; text-align: right">
-                                    <button class="default" data-if="can_leave(avatar_rank)" onclick="leave">Leave</button>
-                                </div>
+                                <button class="default clan-leave" data-if="can_leave(avatar_rank)" onclick="leave">Leave</button>
                             </div>
                         </div>
 
                     </div>
                 </panel>
 
-                <tab class="default"><str string-id="868" /></tab>
+                <tab id="clan-members-tab" class="ui-tab"><str string-id="868" /></tab>
                 <panel>
                     <div style="width: 100%;  height: 100%; display: flex; flex-direction: column;">
                         <div class="content-box" style="padding-top: 0dp; padding-bottom: 0dp; margin-bottom: 0dp;">
@@ -249,22 +349,43 @@
                                 <listbox data-event-change="selected_member_index = members.size > 0 ? ev.value : 0">
                                     <listbox-item data-for="member, member_index : members" data-value="member_index" data-class-offline="member.channel == 255">
                                         <td class="clan-member-icon"><img data-attr-sprite="member.channel == 255 ? 'clan-member-offline' : 'clan-member-online'" /></td>
-                                        <td class="clan-member-name">{{member.name}}<br/></td>
-                                        <td class="clan-member-rank"><str data-attr-clan-rank="member.rank" /></td>
-                                        <td class="clan-member-level">{{member.level}}</td>
-                                        <td class="clan-member-job"><str data-attr-job-name="member.job_id" /></td>
-                                        <td class="clan-member-contribution">{{format_number(member.points_contribution)}}</td>
+                                        <td class="clan-member-name">
+                                            <span class="clan-member-text">{{member.name}}</span>
+                                            <span class="clan-member-tooltip"><span class="clan-member-tooltip-content">{{member.name}}</span></span>
+                                        </td>
+                                        <td class="clan-member-rank">
+                                            <span class="clan-member-text"><str data-attr-clan-rank="member.rank" /></span>
+                                            <span class="clan-member-tooltip"><span class="clan-member-tooltip-content"><str data-attr-clan-rank="member.rank" /></span></span>
+                                        </td>
+                                        <td class="clan-member-level">
+                                            <span class="clan-member-text">{{member.level}}</span>
+                                            <span class="clan-member-tooltip"><span class="clan-member-tooltip-content">{{member.level}}</span></span>
+                                        </td>
+                                        <td class="clan-member-job">
+                                            <span class="clan-member-text"><str data-attr-job-name="member.job_id" /></span>
+                                            <span class="clan-member-tooltip"><span class="clan-member-tooltip-content"><str data-attr-job-name="member.job_id" /></span></span>
+                                        </td>
+                                        <td class="clan-member-contribution">
+                                            <span class="clan-member-text">{{format_number(member.points_contribution)}}</span>
+                                            <span class="clan-member-tooltip"><span class="clan-member-tooltip-content">{{format_number(member.points_contribution)}}</span></span>
+                                        </td>
                                         <td class="clan-member-last-seen">
-                                            <str data-attr-zone-name="member.zone_id" data-if="member.channel < 255" />
-                                            <span data-if="member.channel == 255" class="last-seen">{{format_seconds_ago(current_time - member.last_seen)}}</span>
+                                            <span class="clan-member-text">
+                                                <str data-attr-zone-name="member.zone_id" data-if="member.channel < 255" />
+                                                <span data-if="member.channel == 255" class="last-seen">{{format_seconds_ago(current_time - member.last_seen)}}</span>
+                                            </span>
+                                            <span class="clan-member-tooltip"><span class="clan-member-tooltip-content">
+                                                <str data-attr-zone-name="member.zone_id" data-if="member.channel < 255" />
+                                                <span data-if="member.channel == 255">{{format_seconds_ago(current_time - member.last_seen)}}</span>
+                                            </span></span>
                                         </td>
                                     </listbox-item>
                                 </listbox>
                             </div>
                         </div>
 
-                        <div style="display: flex; align-items: center">
-                            <div style="flex: 1; padding-left: 4dp">Members: <label class="text" style="width: 80dp;">{{members.size}} / {{max_members}}</label></div>
+                        <div style="display: flex; align-items: center; gap: 4dp">
+                            <div style="flex: 1; padding-left: 4dp">Members: <label class="text" style="width: 66dp;">{{members.size}} / {{max_members}}</label></div>
                             <button class="default"
                                 data-if="can_invite_member(avatar_rank)"
                                 data-attrif-disabled="members.size >= max_members"

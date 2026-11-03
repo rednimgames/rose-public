@@ -8,30 +8,35 @@
 
         <style>
             body {
-                width: 595dp;
+                width: 304dp;
+                font-size: 13dp;
             }
-            
-            handle {
+
+            #window-title-text {
+                height: 24dp;
+                padding: 0 28dp;
                 text-align: center;
+                white-space: nowrap;
+            }
+
+            #window-content {
+                height: auto;
+                padding: 4dp 3dp;
             }
 
             #main-container {
-                padding: 10dp;
-                min-height: 100dp;
-
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                justify-content: center;
-                gap: 5dp;
+                gap: 4dp;
             }
 
             #item-box-preview {
                 display: flex;
-                flex-direction: column;
                 align-items: center;
+                justify-content: center;
                 width: 100%;
-                gap: 2dp;
+                gap: 6dp;
             }
 
             #item-box-preview>div {
@@ -40,67 +45,91 @@
             }
 
             #box-icon-container {
-                width: 50dp;
-                height: 50dp;
+                width: 44dp;
+                height: 44dp;
                 text-align: center;
                 align-items: center;
                 background-color: rgba(50, 50, 50, 134);
                 border-radius: 5dp;
             }
 
-            #choice-label {
+            #choice-label, #choice-message {
                 text-align: center;
-                font-size: 14dp;
+                font-size: 13dp;
                 font-weight: bold;
+                white-space: nowrap;
             }
 
             #choice-message {
-                text-align: center;
-                font-size: 18dp;
-                font-weight: bold;
                 color: yellow;
             }
 
             #choice-container {
                 width: 100%;
-                min-height: 100dp;
-
-                display: flex;
-                /*display: block;*/
                 box-sizing: border-box;
-                align-items: center;
+            }
+
+            #choice-list {
+                display: flex;
+                flex-wrap: wrap;
                 justify-content: center;
+                gap: 4dp;
             }
 
             .choice-item {
-                width: 130dp;
-                height: 90dp;
-                padding: 5dp;
-                margin: 5dp;
+                width: 94dp;
+                padding: 4dp;
                 box-sizing: border-box;
+                flex-shrink: 0;
 
-                display: inline-block;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2dp;
                 text-align: center;
                 background-color: rgba(50, 50, 50, 134);
             }
 
+            .choice-item>item-slot {
+                flex-shrink: 0;
+            }
+
             .button-container {
                 display: flex;
-                flex-direction: row;
                 align-items: center;
                 justify-content: center;
+                gap: 2dp;
+            }
+
+            .button-container>button {
+                margin: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 2dp 2dp;
             }
 
             .button-container>.textarea {
                 display: inline-block;
-                width: 45dp;
+                width: 32dp;
+                height: 24dp;
+                padding: 0dp 1dp;
+                line-height: 22dp;
+                font-size: 13dp;
                 text-align: center;
+                white-space: nowrap;
+                flex-shrink: 0;
             }
 
             #confirm {
-                font-size: 16dp;
+                width: 88dp;
+                min-width: 0;
+                height: 24dp;
+                padding: 1dp 10dp;
+                line-height: 22dp;
+                font-size: 13dp;
                 font-weight: bold;
                 color: yellow;
+                white-space: nowrap;
             }
         </style>
     </head>

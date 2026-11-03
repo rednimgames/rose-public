@@ -22,7 +22,7 @@
             .window-box
             {
                 width: 100%;
-                padding: 25dp;
+                padding: 10dp 16dp;
                 height: auto;
             }
 
@@ -36,9 +36,30 @@
                 margin: 0 auto;
             }
 
-            #login-container > button {
-                width: 180dp;
-                padding: 0;
+            .window-box > p {
+                margin: 6dp 0 4dp;
+            }
+
+            #login-actions {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 4dp;
+                margin: 8dp 0 4dp;
+            }
+
+            #login-actions > button.default {
+                min-width: 64dp;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 7dp;
+                line-height: 22dp;
+                font-size: 13dp;
+                white-space: nowrap;
+            }
+
+            #remember-email-container {
+                margin-top: 4dp;
             }
 
             #remember-email-label {
@@ -118,6 +139,7 @@
                 right: -10dp;
                 top: 2dp;
             }
+            #remember-email { margin-top: -1dp; margin-bottom: -1dp; }
         </style>
     </head>
 
@@ -157,13 +179,10 @@
                     <label id="remember-email-label" for="remember-email" string-id="1094"><b>Remember Email</b></label>
                 </div>
 
-                <br />
-                <br />
-
-                <button class="default" onclick="login"><b>Log In</b></button>
-                <button class="default" onclick="quit"><b>Quit</b></button>
-
-                <br />
+                <div id="login-actions">
+                    <button class="default" onclick="login"><b>Log In</b></button>
+                    <button class="default" onclick="quit"><b>Quit</b></button>
+                </div>
 
                 <a id="tos" onclick="tos"><b>Terms of Service</b></a>
             </div>

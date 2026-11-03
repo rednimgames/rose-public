@@ -128,24 +128,25 @@ button.window-title-close
     height: 26dp;
     min-width: 24dp;
 
-    decorator: image(close-button-n);
+    decorator: image(rw-window-title-close-n) content-box;
 
     cursor: hand;
+    padding: 1dp;
 }
 
-button.window-title-close:hover
+button.window-title-close:not([disabled]):hover, button.window-title-close:not([disabled]):focus
 {
-    decorator: image(close-button-h);
+    decorator: image(rw-window-title-close-h) content-box;
 }
 
-button.window-title-close:active
+button.window-title-close:not([disabled]):active
 {
-    decorator: image(close-button-a);
+    decorator: image(rw-window-title-close-p) content-box;
 }
 button.window-title-close:disabled,
 button.window-title-close[disabled]
 {
-    decorator: image(close-button-d);
+    decorator: image(rw-window-title-close-d) content-box;
 }
 
 #window-content

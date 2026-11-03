@@ -36,8 +36,8 @@
                 flex-direction: column;
             }
 
-            tab.default {
-                min-width: 100dp;
+            #tabs > tabs > .ui-tab {
+                flex: none;
             }
 
             tabset > panels {
@@ -47,12 +47,27 @@
             .content-box {
                 margin: 4dp;
             }
+
+            #mail-actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 4dp;
+                font-size: 13dp;
+            }
+
+            #mail-actions > button {
+                min-width: 64dp;
+                height: 24dp;
+                padding: 0dp 7dp;
+                line-height: 22dp;
+                white-space: nowrap;
+            }
         </style>
     </head>
 
-    <body id="game-mail" template="window-resizeable">
-        <tabset id="tabs">
-            <tab class="default">Inbox</tab>
+    <body open-sound="3" close-sound="4" id="game-mail" template="window-resizeable">
+        <tabset id="tabs" class="ui-tabset">
+            <tab class="ui-tab">Inbox</tab>
             <panel>
                 <div style="width: 100%; height: 100%; display: flex; flex-direction: row;" data-model="mail-inbox">
                     <div style="width: 160dp; display: flex; flex-direction:column;" class="content-box">
@@ -83,17 +98,16 @@
                         </table>
                         <div style="flex: 1; overflow: hidden auto; margin: 4dp 2dp; word-break: break-word;" id="view-mail-message" data-rml="read_mail_index < inbox.size ? format_mail_message(inbox[read_mail_index].message) : ''"></div>
                         <div data-if="read_mail_index < inbox.size">
-                            <div style="display: flex; flex-direction: row">
-                                <button class="default" style="min-width: 110dp" data-event-click="start_send_mail(inbox[read_mail_index].from)">Reply</button>
-                                <div style="flex: 1"></div>
-                                <button class="default" style="min-width: 110dp" data-event-click="delete_mail(inbox[read_mail_index].id)" data-attrif-disabled="read_mail_index < inbox.size ? inbox[read_mail_index].deleting : 0">Delete</button>
+                            <div id="mail-actions">
+                                <button class="default" data-event-click="start_send_mail(inbox[read_mail_index].from)">Reply</button>
+                                <button class="default" data-event-click="delete_mail(inbox[read_mail_index].id)" data-attrif-disabled="read_mail_index < inbox.size ? inbox[read_mail_index].deleting : 0">Delete</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </panel>
 
-            <tab class="default">Send</tab>
+            <tab class="ui-tab">Send</tab>
             <panel data-model="mail-ui">
                 <div style="width: 100%; height: 100%; display: flex; flex-direction: column; padding: 4dp; box-sizing: border-box;">
                     <div style="display: flex; width: 100%; align-items: center">

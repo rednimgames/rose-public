@@ -16,6 +16,17 @@
                 min-height: 457dp;
             }
 
+            button.default {
+                width: 128dp;
+                min-width: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 9dp;
+                line-height: 22dp;
+                font-size: 13dp;
+                white-space: nowrap;
+            }
+
             listbox-item {
                 padding: 1dp;
             }
@@ -47,7 +58,7 @@
         </style>
     </head>
 
-    <body id="game-quest-list" template="window-resizeable">
+    <body open-sound="3" close-sound="4" id="game-quest-list" template="window-resizeable">
         <div data-model="quest-list" style="width: 100%; height: 100%; display: flex; flex-direction: column;">
             <div class="content-box">
                 <div style="display: flex; flex-direction: row; margin: 1dp;">

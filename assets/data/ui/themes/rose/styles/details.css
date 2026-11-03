@@ -19,35 +19,37 @@ details > summary > summary-text {
 details > summary > summary-marker {
     width: 24dp;
     height: 26dp;
-    decorator: image(plus-button-n);
+    decorator: image(sq-plus-n) content-box;
     display: inline-block;
     vertical-align: middle;
+    box-sizing: border-box;
+    padding: 3dp 2dp;
 }
 
 details > summary[disabled] > summary-marker {
-    decorator: image(plus-button-d);
+    decorator: image(sq-plus-d) content-box;
 }
 
 details > summary:not(summary[disabled]):hover > summary-marker {
-    decorator: image(plus-button-h);
+    decorator: image(sq-plus-h) content-box;
 }
 
 details > summary:not(summary[disabled]):active > summary-marker {
-    decorator: image(plus-button-a);
+    decorator: image(sq-plus-p) content-box;
 }
 
 details[open] > summary > summary-marker {
-    decorator: image(minus-button-n);
+    decorator: image(sq-minus-n) content-box;
 }
 
 details[open] > summary[disabled] > summary-marker {
-    decorator: image(minus-button-d);
+    decorator: image(sq-minus-d) content-box;
 }
 
 details[open] > summary:not(summary[disabled]):hover > summary-marker {
-    decorator: image(minus-button-h);
+    decorator: image(sq-minus-h) content-box;
 }
 
 details[open] > summary:not(summary[disabled]):active > summary-marker {
-    decorator: image(minus-button-a);
+    decorator: image(sq-minus-p) content-box;
 }

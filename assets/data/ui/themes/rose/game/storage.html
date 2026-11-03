@@ -7,21 +7,26 @@
         <link type="text/rcss" href="../styles/item_slot.css" />
         <link type="text/rcss" href="../styles/components.css" />
         <style>
-            body { width: 372dp; max-width: 94vw; }
+            body { width: 360dp; max-width: 94vw; }
+            #storage #window-content { padding: 6dp; }
             .storage-grid { width: 348dp; }
-            .storage-pages { display: flex; align-items: center; justify-content: center; gap: 8dp; margin-top: 8dp; }
+            .storage-pages { display: flex; align-items: center; justify-content: center; gap: 8dp; margin-top: 4dp; }
             .storage-pages button { margin: 0; }
             #storage-page { min-width: 60dp; text-align: center; font-size: 13dp; }
-            .storage-actions { margin-top: 12dp; }
+            .storage-footer { display: flex; align-items: center; gap: 6dp; margin-top: 4dp; padding-top: 4dp; }
+            .storage-footer .ui-currency { flex-shrink: 0; font-size: 12dp; }
+            .storage-footer .ui-currency > span { white-space: nowrap; word-break: normal; }
+            .storage-actions { display: flex; gap: 4dp; margin-left: auto; }
+            .storage-actions > button.default { min-width: 0; height: 24dp; padding: 1dp 5dp; line-height: 20dp; font-size: 12dp; white-space: nowrap; }
         </style>
     </head>
-    <body template="window-fixed-size" id="storage">
+    <body open-sound="5" close-sound="4" template="window-fixed-size" id="storage">
         <div data-model="storage">
-        <div class="ui-tabs">
-            <button id="storage-tab-0" class="default" onclick="tab-0" data-class-active="tabs[0].active" data-attrif-disabled="!tabs[0].enabled">{{ tabs[0].label }}</button>
-            <button id="storage-tab-1" class="default" onclick="tab-1" data-class-active="tabs[1].active" data-attrif-disabled="!tabs[1].enabled">{{ tabs[1].label }}</button>
-            <button id="storage-tab-2" class="default" onclick="tab-2" data-class-active="tabs[2].active" data-attrif-disabled="!tabs[2].enabled">{{ tabs[2].label }}</button>
-            <button id="storage-tab-3" class="default" onclick="tab-3" data-class-active="tabs[3].active" data-attrif-disabled="!tabs[3].enabled">{{ tabs[3].label }}</button>
+        <div class="ui-tab-strip" id="storage-tabs">
+            <tab id="storage-tab-0" class="ui-tab ui-tab-truncate" onclick="tab-0" data-class-active="tabs[0].active" data-attrif-disabled="!tabs[0].enabled">{{ tabs[0].label }}</tab>
+            <tab id="storage-tab-1" class="ui-tab ui-tab-truncate" onclick="tab-1" data-class-active="tabs[1].active" data-attrif-disabled="!tabs[1].enabled">{{ tabs[1].label }}</tab>
+            <tab id="storage-tab-2" class="ui-tab ui-tab-truncate" onclick="tab-2" data-class-active="tabs[2].active" data-attrif-disabled="!tabs[2].enabled">{{ tabs[2].label }}</tab>
+            <tab id="storage-tab-3" class="ui-tab ui-tab-truncate" onclick="tab-3" data-class-active="tabs[3].active" data-attrif-disabled="!tabs[3].enabled">{{ tabs[3].label }}</tab>
         </div>
         <div class="storage-grid ui-slot-grid">
             <item-slot id="storage-slot-0" />
@@ -71,10 +76,12 @@
             <button id="next" class="right-sm" onclick="next" title="Next page" data-attrif-disabled="!next_enabled" />
         </div>
         <div id="storage-status" class="ui-status">{{ status }}</div>
-        <div class="ui-currency ui-footer"><img id="storage-currency" sprite="button-zulie-n" /><span id="storage-money">{{ money }}</span></div>
-        <div class="storage-actions ui-actions">
-            <button id="deposit" class="default" onclick="deposit" data-attrif-disabled="!deposit_enabled">{{ deposit_label }}</button>
-            <button id="withdraw" class="default" onclick="withdraw" data-attrif-disabled="!withdraw_enabled">{{ withdraw_label }}</button>
+        <div class="storage-footer ui-footer" id="storage-footer">
+            <div class="ui-currency"><img id="storage-currency" sprite="button-zulie-n" /><span id="storage-money">{{ money }}</span></div>
+            <div class="storage-actions">
+                <button id="deposit" class="default" onclick="deposit" data-attrif-disabled="!deposit_enabled">{{ deposit_label }}</button>
+                <button id="withdraw" class="default" onclick="withdraw" data-attrif-disabled="!withdraw_enabled">{{ withdraw_label }}</button>
+            </div>
         </div>
         </div>
     </body>

@@ -51,6 +51,7 @@
                 top: -3.5dp;
                 right: 1dp;
                 transition: opacity 0.4s;
+                padding: 0;
             }
 
             button.title-settings {
@@ -231,6 +232,18 @@
                 align-items: center;
                 padding: 5dp;
             }
+
+            /* Only the title strip and its controls take the mouse; the transparent
+               rest of the tracker lets hover and clicks reach windows behind it (party HUD). */
+            #game-quest-tracker { pointer-events: none; }
+            #game-quest-tracker handle, #game-quest-tracker button, #game-quest-tracker input, .settings-container { pointer-events: auto; }
+            /* Preserve the compact HUD toggle's original paint and hitbox. */
+            #game-quest-tracker button.minus.toggle { decorator: image(minus-button-n); }
+            #game-quest-tracker button.minus.toggle:hover { decorator: image(minus-button-h); }
+            #game-quest-tracker button.minus.toggle:active { decorator: image(minus-button-a); }
+            #game-quest-tracker button.plus.toggle { decorator: image(plus-button-n); }
+            #game-quest-tracker button.plus.toggle:hover { decorator: image(plus-button-h); }
+            #game-quest-tracker button.plus.toggle:active { decorator: image(plus-button-a); }
         </style>
     </head>
 

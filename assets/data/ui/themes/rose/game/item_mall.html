@@ -8,20 +8,20 @@
     <link type="text/rcss" href="../styles/spritesheet_overlayicon.css" />
     <link type="text/rcss" href="../styles/components.css" />
     <link type="text/rcss" href="item_mall.css" />
-    <script src="item_mall.lua" />
+    <script src="/data/ui/themes/rose/game/item_mall.lua" />
 </head>
-<body id="item-mall" template="window-fixed-size">
+<body open-sound="3" close-sound="4" id="item-mall" template="window-fixed-size">
     <div id="mall-balance" class="ui-currency content-box"><img sprite="mall-points" /><b id="mall-points">0</b><span>PTS</span></div>
     <div id="mall-shell">
         <div id="mall-toolbar">
             <input id="mall-search" type="text" maxlength="100" placeholder="Search the mall..." />
-            <div class="mall-segments">
-                <button id="mall-sort-featured" class="default ui-compact active" data-sort="featured" mall-tooltip="Seasonal first, then curated order">Recommended</button>
-                <button id="mall-sort-name" class="default ui-compact" data-sort="name" mall-tooltip="Sort Alphabetically">A–Z</button>
+            <div class="mall-segments ui-tab-strip">
+                <button id="mall-sort-featured" class="ui-tab active" data-sort="featured" mall-tooltip="Seasonal first, then curated order">Recommended</button>
+                <button id="mall-sort-name" class="ui-tab" data-sort="name" mall-tooltip="Sort Alphabetically">A–Z</button>
             </div>
-            <div class="mall-segments mall-layout">
-                <button id="mall-grid" class="default ui-compact active" data-layout="grid" mall-tooltip="Grid View"><span class="mall-grid-glyph"><i/><i/><i/><i/></span></button>
-                <button id="mall-list" class="default ui-compact" data-layout="list" mall-tooltip="List View"><span class="mall-list-glyph"><i/><i/><i/></span></button>
+            <div class="mall-segments mall-layout ui-tab-strip">
+                <button id="mall-grid" class="ui-tab active" data-layout="grid" mall-tooltip="Grid View"><span class="mall-grid-glyph"><i/><i/><i/><i/></span></button>
+                <button id="mall-list" class="ui-tab" data-layout="list" mall-tooltip="List View"><span class="mall-list-glyph"><i/><i/><i/></span></button>
             </div>
         </div>
         <div id="mall-body">

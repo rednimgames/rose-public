@@ -22,7 +22,13 @@
             }
 
             button.default {
-                min-width: 110dp;
+                min-width: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 9dp;
+                line-height: 22dp;
+                font-size: 13dp;
+                white-space: nowrap;
             }
 
             .party-tooltip-container
@@ -186,14 +192,14 @@
             </div>
 
             <div style="display: flex; flex-direction: row;">
-                <span style="width: 150dp">
-                    <button class="default" style="width: 150dp" onclick="advert_start" data-if="!has_party || (is_party_owner && !has_party_advert)">Start Advert</button>
-                    <button class="default" style="width: 150dp" onclick="advert_stop" data-if="is_party_owner && has_party_advert">Stop Advert</button>
+                <span style="width: 110dp">
+                    <button class="default" style="width: 110dp" onclick="advert_start" data-if="!has_party || (is_party_owner && !has_party_advert)">Start Advert</button>
+                    <button class="default" style="width: 110dp" onclick="advert_stop" data-if="is_party_owner && has_party_advert">Stop Advert</button>
                 </span>
                 <span style="flex: 1"></span>
-                <button class="default" style="width: 150dp" onclick="advert_start" data-visible-if="is_party_owner && has_party_advert">Edit Advert</button>
+                <button class="default" style="width: 110dp" onclick="advert_start" data-visible-if="is_party_owner && has_party_advert">Edit Advert</button>
                 <span style="flex: 1"></span>
-                <button class="default" style="width: 150dp" onclick="advert_refresh">Refresh</button>
+                <button class="default" style="width: 110dp" onclick="advert_refresh">Refresh</button>
             </div>
         </div>
     </body>

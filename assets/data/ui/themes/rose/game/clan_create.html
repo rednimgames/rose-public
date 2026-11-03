@@ -15,11 +15,20 @@
             .mark-section { margin-bottom: 8dp; }
             .mark-list { display: flex; flex-wrap: wrap; gap: 4dp; max-height: 128dp; overflow-y: auto; }
             .mark-heading { display: block; }
+            /* Preserve the footer footprint and button positions with the compact height. */
+            .ui-actions { min-height: 34dp; }
+            .ui-actions button.default {
+                height: 24dp;
+                padding: 0dp 19dp;
+                font-size: 13dp;
+                line-height: 22dp;
+                white-space: nowrap;
+            }
             /* .ui-actions styles direct button children; the tooltip wrapper hides confirm from it. */
             .ui-actions > .tooltip > button.default { min-width: 150dp; }
         </style>
     </head>
-    <body template="window-fixed-size" id="clan-create">
+    <body open-sound="5" close-sound="4" template="window-fixed-size" id="clan-create">
         <div data-model="clan-create">
             <div class="ui-form-row">
                 <label for="clan-name"><str string-id="861">Clan name</str></label>

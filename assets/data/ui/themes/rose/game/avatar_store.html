@@ -6,31 +6,24 @@
         <link type="text/rcss" href="../styles/spritesheet_socketgem.css" />
         <link type="text/rcss" href="../styles/item_slot.css" />
         <style>
-            body { width: 304dp; max-width: 96vw; }
-            #game-avatar-store #window-content { height: auto; padding: 10dp; max-height: 80vh; overflow: auto; }
+            body { width: 218dp; max-width: 96vw; }
+            #game-avatar-store #window-content { height: auto; padding: 4dp; max-height: 80vh; overflow: auto; }
+            #window-title-text { padding-right: 26dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             #store-company { color: #ccc; margin-bottom: 6dp; word-break: break-word; }
-            .shop-tabs { display: flex; gap: 4dp; margin-bottom: 8dp; }
-            .shop-tabs button { flex: 1; min-width: 0; box-sizing: border-box; }
-            .shop-tabs button.active { color: yellow; decorator: tiled-horizontal(button-active-l, button-active-c, button-active-r); }
-            .shop-grid { display: flex; flex-wrap: wrap; width: 272dp; gap: 4dp; margin: 0 auto; }
-            .shop-grid item-slot { width: 40dp; height: 40dp; flex: 0 0 40dp; border: 1dp transparent; }
-            .shop-grid item-slot.selected { border-color: yellow; }
-            .shop-selection { height: 42dp; margin-top: 8dp; }
-            #selected-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: yellow; }
-            .shop-price { display: flex; align-items: center; justify-content: flex-end; gap: 5dp; height: 21dp; }
-            .shop-price img { width: 21dp; height: 21dp; flex-shrink: 0; }
-            #store-state { color: #ccc; word-break: break-word; margin: 6dp 0; }
-            .shop-help { font-size: 11dp; color: #ccc; margin: 6dp 0; }
-            .shop-actions { display: flex; gap: 6dp; justify-content: center; }
+            .shop-grid { display: flex; flex-wrap: wrap; width: 210dp; gap: 2dp; justify-content: center; }
+            .shop-grid item-slot { width: 40dp; height: 40dp; flex: 0 0 40dp; }
+            .shop-grid item-slot.selected { box-shadow: 0 0 0 1dp yellow; }
+            #store-state { color: #ccc; word-break: break-word; margin: 4dp 0 0; }
+            .shop-actions { display: flex; justify-content: center; margin-top: 4dp; }
             .shop-actions button { min-width: 84dp; }
         </style>
     </head>
-    <body id="game-avatar-store" template="window-fixed-size">
+    <body open-sound="5" close-sound="4" id="game-avatar-store" template="window-fixed-size">
         <div data-model="avatar-store">
         <div id="store-company" data-if="company != ''">{{ company }}</div>
-        <div class="shop-tabs">
-            <button id="sell-tab" class="default" onclick="sell" data-class-active="!buy">Sell</button>
-            <button id="buy-tab" class="default" onclick="buy" data-class-active="buy">Buy</button>
+        <div class="ui-tab-strip">
+            <tab id="sell-tab" class="ui-tab" onclick="sell" data-class-active="!buy">Sell</tab>
+            <tab id="buy-tab" class="ui-tab" onclick="buy" data-class-active="buy">Buy</tab>
         </div>
         <div id="sell-panel" class="shop-grid" data-if="!buy">
             <item-slot id="sell_slot1" data-slot="0" onclick="select" data-class-selected="slots[0].selected" />
@@ -96,15 +89,9 @@
             <item-slot id="buy_slot29" data-slot="28" onclick="select" data-class-selected="slots[58].selected" data-attr-dimmed="slots[58].dimmed" />
             <item-slot id="buy_slot30" data-slot="29" onclick="select" data-class-selected="slots[59].selected" data-attr-dimmed="slots[59].dimmed" />
         </div>
-        <div class="shop-selection">
-            <div id="selected-name">{{ selected_name }}</div>
-            <div class="shop-price"><img id="selected-currency" sprite="button-zulie-n" data-style-visibility="has_selection ? 'visible' : 'hidden'" /><span id="selected-price">{{ selected_price }}</span></div>
-        </div>
-        <div id="store-state">{{ state_label }}</div>
-        <div class="shop-help">Double-click an item to trade, or drag it to or from your inventory.</div>
-        <div class="shop-actions">
-            <button id="trade" class="default" onclick="trade" data-attrif-disabled="!trade_enabled">{{ trade_label }}</button>
-            <button id="stop" class="default" onclick="stop" data-if="owner">Stop</button>
+        <div id="store-state" data-if="state_label != ''">{{ state_label }}</div>
+        <div class="shop-actions" data-if="owner">
+            <button id="stop" class="default" onclick="stop">Stop</button>
         </div>
         </div>
     </body>

@@ -7,7 +7,7 @@ body #window-content { padding: 10dp; overflow: auto; }
 .arena-search-row { display: flex; gap: 6dp; }
 .arena-search-row input { flex: 1; min-width: 0; width: 100dp; }
 .arena-level-choice { width: 30dp; flex: 0 0 30dp; }
-.arena-level-choice button { width: 30dp; min-width: 30dp; padding: 2dp; }
+.arena-level-choice button { width: 30dp; min-width: 30dp; padding: 1dp; }
 .arena-level-choice .tooltiptext { left: auto; right: 0; bottom: 32dp; width: 190dp; min-width: 190dp; font-size: 12dp; }
 #arena-game-list { flex: 1; overflow-y: auto; min-height: 0; }
 .arena-heading { padding: 10dp 8dp 4dp; display: flex; justify-content: space-between; }
@@ -42,9 +42,8 @@ body #window-content { padding: 10dp; overflow: auto; }
 .arena-version-count { width: 58dp; flex-shrink: 0; text-align: center; }
 .arena-version-wait { width: 38dp; flex-shrink: 0; text-align: center; }
 .arena-version-action { width: 104dp; flex-shrink: 0; }
-.arena-version-action button { width: 104dp; min-width: 0; font-size: 12dp; padding: 2dp; }
+.arena-version-action button.default, .arena-group-footer button.default { width: auto; min-width: 0; height: 24dp; padding: 0dp 7dp; line-height: 22dp; font-size: 13dp; white-space: nowrap; flex-shrink: 0; }
 .arena-description { padding: 12dp; font-size: 13dp; line-height: 1.5; }
 .arena-version .ui-currency { justify-content: flex-start; }
 .arena-group-footer { display: flex; align-items: center; justify-content: space-between; padding: 8dp; margin-top: 0; gap: 8dp; flex-shrink: 0; font-size: 13dp; }
-.arena-group-footer button.default { width: 150dp; min-width: 150dp; flex-shrink: 0; }
 .arena-empty { padding: 24dp 12dp; }

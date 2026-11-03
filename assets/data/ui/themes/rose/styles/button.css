@@ -9,34 +9,55 @@ button
 
 button.default
 {
-    decorator: tiled-horizontal( button-l, button-c, button-r );
-    padding: 4dp 8dp;
+    decorator: vertical-gradient(rgb(92,52,38) rgb(54,30,22));
+    padding: 3dp 7dp;
     min-width: 150dp;
     height: 34dp;
     line-height: 26dp;
-    font-effect: outline(1dp black);
+    font-effect: none;
+    background-color: rgb(54,30,22);
+    color: rgb(201,195,178);
+    border: 1dp rgb(201,195,178);
+    border-bottom-color: rgb(101,98,89);
+    border-radius: 3dp;
 }
 
-button.default:disabled, button[disabled]
+button[disabled] { cursor: normal; decorator: tiled-horizontal(button-disabled-l, button-disabled-c, button-disabled-r); }
+
+button.default:disabled, button.default[disabled]
 {
     cursor: normal;
-    decorator: tiled-horizontal( button-disabled-l, button-disabled-c, button-disabled-r );
+    decorator: none;
+    background-color: rgb(27,26,23);
+    color: rgb(143,137,119);
+    border-color: rgb(64,61,52);
 }
 
-button.default:not(button[disabled]):hover
+button.default.selected:not([disabled])
 {
-    decorator: tiled-horizontal( button-hover-l, button-hover-c, button-hover-r );
+    decorator: vertical-gradient(rgb(128,62,44) rgb(63,17,8));
+    color: yellow;
+    border-color: rgb(190,64,53);
 }
 
-button.default:not(button[disabled]):active
+button.default:not([disabled]):hover, button.default:not([disabled]):focus
 {
-    decorator: tiled-horizontal( button-active-l, button-active-c, button-active-r );
+    decorator: vertical-gradient(rgb(128,62,44) rgb(63,17,8));
+    color: yellow;
+    border-color: rgb(190,64,53);
 }
 
-button.default.selected
+button.default:not([disabled]):active
 {
-    decorator: tiled-horizontal( button-active-l, button-active-c, button-active-r );
+    decorator: vertical-gradient(rgb(49,13,6) rgb(91,35,22));
+    color: yellow;
+    border-color: rgb(110,37,23);
+    border-top-color: rgb(45,11,5);
+    border-bottom-color: rgb(190,64,53);
+    border-right-color: rgb(169,60,42);
 }
+
+
 
 
 /*
@@ -44,34 +65,34 @@ button.default.selected
  */
 button.minus
 {
-    padding: 0;
+    padding: 3dp 2dp;
     margin: 5dp;
     min-width: 24dp;
     width: 24dp;
     line-height: 26dp;
     height: 26dp;
-    decorator: image(minus-button-n);
+    decorator: image(sq-minus-n) content-box;
 }
 
 button.minus:disabled, button.minus[disabled]
 {
     cursor: normal;
-    decorator: image(minus-button-d);
+    decorator: image(sq-minus-d) content-box;
 }
 
 button.minus:not(button.minus[disabled]):hover
 {
-    decorator: image(minus-button-h);
+    decorator: image(sq-minus-h) content-box;
 }
 
 button.minus:not(button.minus[disabled]):active
 {
-    decorator: image(minus-button-a);
+    decorator: image(sq-minus-p) content-box;
 }
 
 button.minus:active
 {
-    decorator: image(minus-button-a);
+    decorator: image(sq-minus-p) content-box;
 }
 
 
@@ -81,32 +102,32 @@ button.minus:active
 button.plus
 {
     margin: 5dp;
-    padding: 0;
+    padding: 3dp 2dp;
     min-width: 24dp;
     width: 24dp;
     line-height: 26dp;
     height: 26dp;
-    decorator: image(plus-button-n);
+    decorator: image(sq-plus-n) content-box;
 }
 button.plus:disabled, button.plus[disabled]
 {
     cursor: normal;
-    decorator: image(plus-button-d);
+    decorator: image(sq-plus-d) content-box;
 }
 
 button.plus:not(button.plus[disabled]):hover
 {
-    decorator: image(plus-button-h);
+    decorator: image(sq-plus-h) content-box;
 }
 
 button.plus:not(button.plus[disabled]):active
 {
-    decorator: image(plus-button-a);
+    decorator: image(sq-plus-p) content-box;
 }
 
 button.plus:active
 {
-    decorator: image(plus-button-a);
+    decorator: image(sq-plus-p) content-box;
 }
 
 
@@ -115,27 +136,27 @@ button.plus:active
  */
 button.down-arrow
 {
-    padding: 0;
+    padding: 1dp 2dp;
     min-width: 24dp;
     width: 24dp;
     height: 22dp;
-    decorator: image( dropdown-button-n );
+    decorator: image(sq-down-n) content-box;
     cursor: hand;
 }
 
 button.down-arrow:hover
 {
-    decorator: image( dropdown-button-h );
+    decorator: image(sq-down-h) content-box;
 }
 
 button.down-arrow:active, button.down-arrow[active]
 {
-    decorator: image( dropdown-button-a );
+    decorator: image(sq-down-p) content-box;
 }
 
 button.down-arrow:disabled, button.down-arrow[disabled]
 {
-    decorator: image( dropdown-button-d );
+    decorator: image(sq-down-d) content-box;
     cursor: normal;
 }
 
@@ -146,33 +167,33 @@ button.down-arrow:disabled, button.down-arrow[disabled]
 button.left-sm
 {
     margin: 5dp;
-    padding: 0;
+    padding: 3dp 2dp;
     min-width: 24dp;
     width: 24dp;
     line-height: 26dp;
     height: 26dp;
-    decorator: image(button-left-sm-n);
+    decorator: image(sq-left-n) content-box;
 }
 
 button.left-sm:disabled, button.left-sm[disabled]
 {
     cursor: normal;
-    decorator: image(button-left-sm-d);
+    decorator: image(sq-left-d) content-box;
 }
 
 button.left-sm:not(button.left-sm[disabled]):hover
 {
-    decorator: image(button-left-sm-h);
+    decorator: image(sq-left-h) content-box;
 }
 
 button.left-sm:not(button.left-sm[disabled]):active
 {
-    decorator: image(button-left-sm-a);
+    decorator: image(sq-left-p) content-box;
 }
 
 button.left-sm:active
 {
-    decorator: image(button-left-sm-a);
+    decorator: image(sq-left-p) content-box;
 }
 
 
@@ -182,33 +203,33 @@ button.left-sm:active
 button.right-sm
 {
     margin: 5dp;
-    padding: 0;
+    padding: 3dp 2dp;
     min-width: 24dp;
     width: 24dp;
     line-height: 26dp;
     height: 26dp;
-    decorator: image(button-right-sm-n);
+    decorator: image(sq-right-n) content-box;
 }
 
 button.right-sm:disabled, button.right-sm[disabled]
 {
     cursor: normal;
-    decorator: image(button-right-sm-d);
+    decorator: image(sq-right-d) content-box;
 }
 
 button.right-sm:not(button.right-sm[disabled]):hover
 {
-    decorator: image(button-right-sm-h);
+    decorator: image(sq-right-h) content-box;
 }
 
 button.right-sm:not(button.right-sm[disabled]):active
 {
-    decorator: image(button-right-sm-a);
+    decorator: image(sq-right-p) content-box;
 }
 
 button.right-sm:active
 {
-    decorator: image(button-right-sm-a);
+    decorator: image(sq-right-p) content-box;
 }
 
 
@@ -217,34 +238,34 @@ button.right-sm:active
  */
 button.trash
 {
-    padding: 4dp 3dp;
+    padding: 1dp;
     margin: 5dp;
     min-width: 24dp;
     width: 24dp;
     line-height: 26dp;
     height: 26dp;
-    decorator: image(button-trash-n);
+    decorator: image(rw-trash-n) content-box;
 }
 
 button.trash:disabled, button.trash[disabled]
 {
     cursor: normal;
-    decorator: image(button-trash-n);
+    decorator: image(rw-trash-n) content-box;
 }
 
 button.trash:not(button.trash[disabled]):hover
 {
-    decorator: image(button-trash-h);
+    decorator: image(rw-trash-h) content-box;
 }
 
 button.trash:not(button.trash[disabled]):active
 {
-    decorator: image(button-trash-a);
+    decorator: image(rw-trash-p) content-box;
 }
 
 button.trash:active
 {
-    decorator: image(button-trash-a);
+    decorator: image(rw-trash-p) content-box;
 }
 
 button.zulie
@@ -272,17 +293,18 @@ button.close
     display: inline-block;
     width: 24dp;
     height: 26dp;
-    decorator: image(close-button-n);
+    decorator: image(rw-close-n) content-box;
+    padding: 1dp;
 }
 
 button.close:hover
 {
-    decorator: image(close-button-h);
+    decorator: image(rw-close-h) content-box;
 }
 
 button.close:active
 {
-    decorator: image(close-button-a);
+    decorator: image(rw-close-p) content-box;
 }
 
 button.settings
@@ -290,18 +312,19 @@ button.settings
     display: inline-block;
     width: 26dp;
     height: 24dp;
-    decorator: image(button-settings-n);
+    decorator: image(rw-settings-n) content-box;
+    padding: 1dp;
 }
 
 button.settings:hover
 {
-    decorator: image(button-settings-h);
+    decorator: image(rw-settings-h) content-box;
 }
 
 button.settings:active,
 button.settings_active
 {
-    decorator: image(button-settings-a);
+    decorator: image(rw-settings-p) content-box;
 }
 
 /*
@@ -376,21 +399,55 @@ button.settings_active
  */
 button.checkbox
 {
-    width: 20dp;
-    height: 16dp;
-    decorator: image(radiobutton);
-    vertical-align: middle;
+    width: 25dp;
+    min-width: 25dp;
+    height: 20dp;
+    padding: 0;
     margin: 2dp;
+    vertical-align: middle;
     cursor: hand;
+    decorator: image(toggle-button-off);
 }
+button.checkbox:not([disabled]):hover, button.checkbox:not([disabled]):focus { decorator: image(toggle-button-off-h); }
+button.checkbox[checked] { decorator: image(toggle-button-on); }
+button.checkbox[checked]:not([disabled]):hover, button.checkbox[checked]:not([disabled]):focus { decorator: image(toggle-button-on-h); }
+button.checkbox:not([disabled]):active, button.checkbox[checked]:not([disabled]):active { decorator: image(toggle-button-on-p); }
+/* Disabled state is always visibly empty; the stored checked value is untouched. */
+button.checkbox[disabled], button.checkbox[disabled][checked] { cursor: normal; decorator: image(toggle-button-disabled); }
 
-button.checkbox:hover
-{
-    decorator: image(radiobutton-hover);
-}
+button.plus:not([disabled]):focus { decorator: image(sq-plus-h) content-box; }
+button.plus:not([disabled]):active { decorator: image(sq-plus-p) content-box; }
+button.plus[disabled], button.plus[disabled]:hover, button.plus[disabled]:active { cursor: normal; decorator: image(sq-plus-d) content-box; }
 
-button.checkbox:active,
-button.checkbox[checked]:not(:hover)
-{
-    decorator: image(radiobutton-active);
-}
+button.minus:not([disabled]):focus { decorator: image(sq-minus-h) content-box; }
+button.minus:not([disabled]):active { decorator: image(sq-minus-p) content-box; }
+button.minus[disabled], button.minus[disabled]:hover, button.minus[disabled]:active { cursor: normal; decorator: image(sq-minus-d) content-box; }
+
+button.left-sm:not([disabled]):focus { decorator: image(sq-left-h) content-box; }
+button.left-sm:not([disabled]):active { decorator: image(sq-left-p) content-box; }
+button.left-sm[disabled], button.left-sm[disabled]:hover, button.left-sm[disabled]:active { cursor: normal; decorator: image(sq-left-d) content-box; }
+
+button.right-sm:not([disabled]):focus { decorator: image(sq-right-h) content-box; }
+button.right-sm:not([disabled]):active { decorator: image(sq-right-p) content-box; }
+button.right-sm[disabled], button.right-sm[disabled]:hover, button.right-sm[disabled]:active { cursor: normal; decorator: image(sq-right-d) content-box; }
+
+button.down-arrow:not([disabled]):focus { decorator: image(sq-down-h) content-box; }
+button.down-arrow:not([disabled]):active { decorator: image(sq-down-p) content-box; }
+button.down-arrow[disabled], button.down-arrow[disabled]:hover, button.down-arrow[disabled]:active { cursor: normal; decorator: image(sq-down-d) content-box; }
+
+button.close:not([disabled]):focus { decorator: image(rw-close-h) content-box; }
+button.close:not([disabled]):active { decorator: image(rw-close-p) content-box; }
+button.close[disabled], button.close[disabled]:hover, button.close[disabled]:active { cursor: normal; decorator: image(rw-close-d) content-box; }
+
+button.settings:not([disabled]):focus { decorator: image(rw-settings-h) content-box; }
+button.settings:not([disabled]):active { decorator: image(rw-settings-p) content-box; }
+button.settings[disabled], button.settings[disabled]:hover, button.settings[disabled]:active { cursor: normal; decorator: image(rw-settings-d) content-box; }
+
+button.trash:not([disabled]):focus { decorator: image(rw-trash-h) content-box; }
+button.trash:not([disabled]):active { decorator: image(rw-trash-p) content-box; }
+button.trash[disabled], button.trash[disabled]:hover, button.trash[disabled]:active { cursor: normal; decorator: image(rw-trash-d) content-box; }
+
+button.up-arrow { padding: 1dp 2dp; min-width: 24dp; width: 24dp; height: 22dp; decorator: image(sq-up-n) content-box; }
+button.up-arrow:not([disabled]):hover, button.up-arrow:not([disabled]):focus { decorator: image(sq-up-h) content-box; }
+button.up-arrow:not([disabled]):active { decorator: image(sq-up-p) content-box; }
+button.up-arrow[disabled] { cursor: normal; decorator: image(sq-up-d) content-box; }

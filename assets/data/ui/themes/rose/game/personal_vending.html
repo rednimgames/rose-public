@@ -19,9 +19,9 @@
             #edit-buy { margin-top: 8dp; }
         </style>
     </head>
-    <body id="personal-vending" template="window-fixed-size">
+    <body open-sound="5" close-sound="4" id="personal-vending" template="window-fixed-size">
         <div data-model="vending-store">
-        <input id="vending-title" type="text" class="default" maxlength="24" data-attrif-disabled="opened" />
+        <input id="vending-title" type="text" class="default" maxlength="30" data-attrif-disabled="opened" />
         <div class="ui-tabs">
             <button id="sell-tab" class="default" onclick="sell" data-class-active="!buy">Sell</button>
             <button id="buy-tab" class="default" onclick="buy" data-class-active="buy">Buy</button>

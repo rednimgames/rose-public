@@ -12,7 +12,7 @@
 
             #avatar-selection-window
             {
-                width: 250dp;
+                width: 220dp;
                 height: 80%;
                 right: 20dp;
                 margin: auto 0;
@@ -23,6 +23,17 @@
             button
             {
                 width: 100%;
+            }
+
+            button.default
+            {
+                min-width: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 7dp;
+                font-size: 13dp;
+                line-height: 22dp;
+                white-space: nowrap;
             }
 
             scrollbarvertical
@@ -77,8 +88,14 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                width: 150dp;
+                width: 100%;
+                gap: 2dp;
                 margin: 3dp 0;
+            }
+
+            #button-container button.default
+            {
+                padding: 0dp 19dp;
             }
 
             .delete
@@ -90,12 +107,12 @@
             {
                 position: absolute;
 
-                width: 200dp;
+                width: auto;
 
                 bottom: 1%;
                 left: 50%;
 
-                margin-left: -100dp;
+                transform: translateX(-50%);
             }
 
             .avatar-item

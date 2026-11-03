@@ -5,20 +5,41 @@
         <style>
             body
             {
-                width: 190dp;
-                height: 245dp;
+                width: 148dp;
+                font-size: 13dp;
                 font-effect: outline(1dp black);
             }
 
-            button {
+            #window-title-text {
+                height: 24dp;
+                padding-right: 28dp;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            #window-content {
+                display: flex;
+                flex-direction: column;
+                gap: 2dp;
+                height: auto;
+                padding: 4dp 3dp;
+            }
+
+            button.default {
                 width: 100%;
+                min-width: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 3dp;
+                line-height: 22dp;
             }
         </style>
     </head>
 
     <body id="game-character-actions" data-model="character-actions" class="window-fixed-size">
         <handle class="window-title" move_target="#document" id="window-title-text">{{name}}</handle>
-        <span class="window-title-close" onclick="close"></span>
+        <button class="window-title-close" onclick="close"></button>
 
         <div id="window-content">
             <button class="default" onclick="friend">

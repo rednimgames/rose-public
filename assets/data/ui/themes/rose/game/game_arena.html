@@ -5,16 +5,16 @@
     <link type="text/rcss" href="../styles/components.css" />
     <link type="text/rcss" href="../styles/spritesheet_currencyicon.css" />
     <link type="text/rcss" href="arena_browser.css" />
-    <script src="game_arena.lua" />
+    <script src="/data/ui/themes/rose/game/game_arena.lua" />
 </head>
-<body template="window-fixed-size" id="game-arena">
+<body open-sound="3" close-sound="4" template="window-fixed-size" id="game-arena">
     <div class="arena-browser">
         <div class="arena-sidebar content-box">
             <div class="arena-filters">
-                <div class="ui-tabs">
-                    <button id="arena-all" class="default selected" arena-filter="0">All</button>
-                    <button id="arena-dungeons" class="default" arena-filter="1"><str string-id="984">Dungeons</str></button>
-                    <button id="arena-pvp" class="default" arena-filter="2"><str string-id="985">PvP</str></button>
+                <div class="ui-tab-strip">
+                    <tab id="arena-all" class="ui-tab selected" arena-filter="0">All</tab>
+                    <tab id="arena-dungeons" class="ui-tab" arena-filter="1"><str string-id="984">Dungeons</str></tab>
+                    <tab id="arena-pvp" class="ui-tab" arena-filter="2"><str string-id="985">PvP</str></tab>
                 </div>
                 <div class="arena-search-row"><input id="arena-search" type="text" placeholder="Search arenas..." maxlength="80" /><span class="tooltip arena-level-choice"><button id="arena-all-levels" class="default ui-compact selected">A</button><span class="tooltiptext">All levels: show every arena.</span></span><span class="tooltip arena-level-choice"><button id="arena-level-filter" class="default ui-compact">Lv</button><span class="tooltiptext">My level: show arenas with a bracket for your character level.</span></span></div>
             </div>

@@ -19,7 +19,7 @@ local art = {
 }
 local function image(item)
     local screenshot = art[item.art_key]
-    if screenshot then return '/data/ui/themes/rose/imgs/arenas/' .. screenshot .. '.dds' end
+    if screenshot then return '../imgs/arenas/' .. screenshot .. '.dds' end
     return '/3ddata/control/loading/general1.dds'
 end
 local catalog, incoming, families, visible = {}, {}, {}, {}

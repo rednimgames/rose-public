@@ -5,9 +5,11 @@
         <link type="text/template" href="../templates/window-resizeable.html" />
 
         <style>
-            body {
+            body#game-world-map {
                 width: 640dp;
                 height: 480dp;
+                min-width: 480dp;
+                min-height: 320dp;
             }
 
             #zone-list {
@@ -35,12 +37,19 @@
                 position: absolute;
                 bottom: 5dp;
                 right: 5dp;
+                display: flex;
+                align-items: center;
+                column-gap: 4dp;
                 font-effect: outline(1dp black);
             }
 
             #zoom-control > input {
                 width: 100dp;
-                vertical-align: middle;
+                height: 16dp;
+            }
+
+            #zoom-control > button {
+                margin: 0dp;
             }
         </style>
     </head>
@@ -127,13 +136,12 @@
                         >
                         </img>
                     </div>
-
-                    <button data-attr-class="show_zone_list ? 'minus' : 'plus'" style="margin: 0dp; z-index: 1" data-event-click="show_zone_list = !show_zone_list" />
                 </div>
             </div>
 
             <div id="zoom-control">
-                {{zoom_percent + '%'}}
+                <span>{{zoom_percent + '%'}}</span>
+                <button id="zone-list-toggle" data-attr-class="show_zone_list ? 'minus' : 'plus'" data-event-click="show_zone_list = !show_zone_list" />
                 <input type="range" min="20" max="500" data-value="zoom_percent" data-event-change="zoom_percent_changed()" ondblclick="zoom-reset" />
                 <button class="close" onclick="zoom-reset" />
             </div>

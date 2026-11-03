@@ -11,8 +11,12 @@
             body
             {
                 width: 240dp;
-                height: 140dp;
                 font-effect: outline(1dp black);
+            }
+
+            #window-content
+            {
+                height: auto;
             }
 
             label.item-name
@@ -62,8 +66,11 @@
             }
 
             button.default {
-                min-width: 100dp;
-                width: 100dp;
+                min-width: 90dp;
+                width: 90dp;
+                height: 28dp;
+                line-height: 22dp;
+                padding: 2dp 7dp;
             }
 
             .item-container {
@@ -103,6 +110,6 @@
             <span class="tooltiptext">Set unit price</span>
         </div>
 
-        <button id="confirm" class="default" onclick="confirm" style="margin: 10dp auto;">Confirm</button>
+        <button id="confirm" class="default" onclick="confirm" style="margin: 8dp auto;">Confirm</button>
 	</body>
 </rml>

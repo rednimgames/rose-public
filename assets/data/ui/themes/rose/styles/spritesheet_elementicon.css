@@ -104,7 +104,7 @@
 }
 
 @spritesheet theme {
-    src: /data/ui/themes/rose/imgs/element_icons.dds;
+    src: ../imgs/element_icons.dds;
 
     elementicon-l-0: 4px 10px 78px 73px; /* None */
 

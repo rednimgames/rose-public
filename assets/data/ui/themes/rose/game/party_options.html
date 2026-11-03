@@ -6,21 +6,50 @@
         <style>
             body { width: 340dp; max-width: 92vw; }
             .option-section { margin-bottom: 8dp; }
-            .ui-section-title { display: block; }
+            .ui-section-title { display: block; margin-bottom: 6dp; }
+            .option-choices { display: flex; gap: 16dp; }
+            .option-choices .ui-choice-row {
+                flex: 1;
+                min-width: 0;
+                margin-top: 0;
+                gap: 2dp;
+                white-space: nowrap;
+            }
+            .ui-range-setting > label { cursor: normal; }
+            .ui-range-setting > label:hover { color: #fff; }
+            .ui-actions { flex-wrap: nowrap; gap: 4dp; }
+            .ui-footer { margin-top: 6dp; padding-top: 6dp; }
+            .ui-actions > button.default {
+                width: 100dp;
+                min-width: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 9dp;
+                line-height: 22dp;
+                font-size: 13dp;
+                white-space: nowrap;
+            }
+            /* Keep the original row height while centering the larger toggle artwork. */
+            .ui-choice-row { min-height: 16px; }
+            .ui-choice-row input { margin-top: -10dp; margin-bottom: -10dp; }
         </style>
     </head>
-    <body template="window-fixed-size" id="party-options" data-model="party-options">
+    <body open-sound="3" close-sound="4" template="window-fixed-size" id="party-options" data-model="party-options">
         <div class="content-box ui-section option-section">
             <str class="ui-section-title" string-id="612">Experience Distribution</str>
-            <label class="ui-choice-row"><input type="radio" id="exp-equal" name="exp-mode" value="0" data-checked="exp_mode" onchange="exp-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="493">Equal</str></label>
-            <label class="ui-choice-row"><input type="radio" id="exp-level" name="exp-mode" value="1" data-checked="exp_mode" onchange="exp-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="492">Level-based</str></label>
+            <div class="option-choices">
+                <label class="ui-choice-row"><input type="radio" id="exp-equal" name="exp-mode" value="0" data-checked="exp_mode" onchange="exp-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="493">Equal</str></label>
+                <label class="ui-choice-row"><input type="radio" id="exp-level" name="exp-mode" value="1" data-checked="exp_mode" onchange="exp-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="492">Level-based</str></label>
+            </div>
         </div>
         <div class="content-box ui-section option-section">
             <str class="ui-section-title" string-id="489">Item Pickup Rights</str>
-            <label class="ui-choice-row"><input type="radio" id="item-free" name="item-mode" value="0" data-checked="item_mode" onchange="item-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="491">Free for all</str></label>
-            <label class="ui-choice-row"><input type="radio" id="item-order" name="item-mode" value="1" data-checked="item_mode" onchange="item-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="490">In order</str></label>
+            <div class="option-choices">
+                <label class="ui-choice-row"><input type="radio" id="item-free" name="item-mode" value="0" data-checked="item_mode" onchange="item-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="491">Free for all</str></label>
+                <label class="ui-choice-row"><input type="radio" id="item-order" name="item-mode" value="1" data-checked="item_mode" onchange="item-mode" data-attrif-disabled="!can_edit_rules" /><str string-id="490">In order</str></label>
+            </div>
         </div>
-        <label class="ui-choice-row"><input type="checkbox" id="show-member-hp" data-checked="show_member_hp" onchange="show-member-hp" /><str string-id="610">Show party member HP gauges</str></label>
+        <label class="ui-choice-row"><input type="checkbox" id="show-member-hp" data-checked="show_member_hp" onchange="show-member-hp" /><str string-id="610">Display Member HP</str></label>
         <div class="ui-range-setting">
             <label for="background-opacity"><span>Background opacity</span><span class="ui-detail-value">{{background_opacity}}%</span></label>
             <input id="background-opacity" type="range" min="0" max="100" step="5" data-value="background_opacity" onchange="appearance" />

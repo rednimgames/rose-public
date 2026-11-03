@@ -7,13 +7,21 @@
         <link type="text/rcss" href="../styles/spritesheet_itemicon.css" />
         <link type="text/rcss" href="../styles/spritesheet_socketgem.css" />
         <link type="text/rcss" href="../styles/item_slot.css" />
+        <link type="text/rcss" href="../styles/components.css" />
 
         <style>
             #game-monster-inspector {
-                width: 650dp;
-                height: 465dp;
-                min-width: 650dp;
-                min-height: 465dp;
+                width: 540dp;
+                height: 352dp;
+                min-width: 540dp;
+                min-height: 300dp;
+            }
+
+            #game-monster-inspector #window-content {
+                height: 100%;
+                max-height: none;
+                padding: 6dp;
+                overflow: hidden;
             }
 
             .header {
@@ -27,7 +35,7 @@
             }
 
             #monster-view-panel {
-                width: 40%;
+                flex: 0 0 148dp;
                 height: 100%;
             }
 
@@ -39,19 +47,21 @@
 
             #right-container {
                 flex: 1;
+                min-width: 0dp;
+                min-height: 0dp;
                 display: flex;
                 flex-direction: column;
                 row-gap: 4dp;
+                overflow: hidden auto;
             }
 
             #info-panel {
-                margin: 5dp;
-                height: 225dp;
-                overflow: hidden auto;
+                flex-shrink: 0;
             }
 
             #drop-list-panel {
                 flex: 1;
+                min-height: 48dp;
                 overflow: hidden auto;
             }
 
@@ -72,11 +82,22 @@
             #stats {
                 display: flex;
                 flex-direction: row;
-                flex-wrap: wrap;
-                column-gap: 8dp;
-                align-items: center;
-                justify-content: center;
+                gap: 6dp;
+                align-items: stretch;
+                margin-bottom: 8dp;
             }
+
+            #stats .stat-column { flex: 1; min-width: 0dp; padding: 4dp; }
+            #game-monster-inspector .ui-section-heading {
+                min-height: 20dp;
+                margin-bottom: 2dp;
+                padding-bottom: 2dp;
+                font-size: 14dp;
+            }
+            #stats .stat-line { display: flex; align-items: center; gap: 4dp; min-height: 20dp; }
+            #stats .stat-name { flex: 1; min-width: 0dp; padding: 0dp; text-align: left; white-space: normal; word-break: break-word; font-size: 14dp; color: #cccccc; }
+            #stats .stat-value { flex-shrink: 0; text-align: right; white-space: nowrap; font-size: 15dp; }
+            #stats .stat-line:hover { background-color: rgba(180, 195, 225, 22); border-radius: 3dp; }
 
             .drop-stats {
                 display: flex;
@@ -87,18 +108,10 @@
                 justify-content: center;
             }
 
-            .stat-column {
-                display: table;
-                flex: 1 1 160dp;
-                max-width: 160dp;
-                margin: 5dp;
-            }
-
             .stat-column-2 {
                 display: table;
                 flex: 1 1 200dp;
-                max-width: 220dp;
-                margin: 5dp;
+                margin: 0dp;
             }
 
             label.custom {
@@ -129,17 +142,48 @@
                 margin-top: 2dp;
             }
 
+            #monster-header {
+                display: flex;
+                flex-direction: column;
+                row-gap: 2dp;
+                margin-bottom: 8dp;
+            }
+
             .monster-name {
                 display: flex;
+                min-width: 0dp;
                 color: rgb(255, 255, 102);
                 font-weight: bold;
-                margin-bottom: 2dp;
-                text-align: center;
-                justify-content: center;
+                text-align: left;
                 align-items: center;
-                column-gap: 8dp;
-                margin-top: 3dp;
+                column-gap: 12dp;
+                min-height: 20dp;
+                font-size: 14dp;
             }
+            .monster-name-label { display: flex; align-items: center; column-gap: 4dp; flex: 1; min-width: 0dp; position: relative; z-index: 3; }
+            .monster-name-text { display: block; flex: 0 1 auto; min-width: 0dp; height: 20dp; line-height: 20dp; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+            .monster-level { flex-shrink: 0; white-space: nowrap; }
+            .monster-details { display: flex; flex-shrink: 0; align-items: center; column-gap: 4dp; }
+            .monster-name-tooltip {
+                display: none;
+                position: absolute;
+                left: 0dp;
+                top: 100%;
+                margin-top: 4dp;
+                width: 350dp;
+                padding: 6dp;
+                background: rgba(0, 0, 0, 230);
+                color: #fff;
+                font-weight: normal;
+                white-space: normal;
+                word-break: break-word;
+                border-radius: 3dp;
+                clip: none;
+                pointer-events: none;
+            }
+            .monster-name-label:hover .monster-name-tooltip { display: block; }
+            .monster-details > .eltooltip { flex-shrink: 0; }
+            .monster-details .eltooltiptext { left: auto; right: 0dp; margin: 15dp 0dp 0dp; }
             
 
             #drop-list {
@@ -253,8 +297,10 @@
             }
 
             #health {
+                flex-shrink: 0;
                 height: 22dp;
-                margin-bottom: 5dp;
+                width: 100%;
+                white-space: nowrap;
             }
 
             .drop-rate-reduction {
@@ -265,55 +311,61 @@
 
     <body id="game-monster-inspector" template="window-resizeable">
         <div data-model="monster-inspector" style="width: 100%; height: 100%; display: flex; flex-direction: column;">
-            <div style="flex: 1; display: flex; flex-direction: row; column-gap: 4dp;">
+            <div style="flex: 1; min-height: 0dp; display: flex; flex-direction: row; column-gap: 6dp;">
                 <div id="monster-view-panel" class="content-box">
                     <npc-preview data-attr-npc-id="npc_id" yaw="20"/>
                 </div>
 
                 <div id="right-container">
-                    <div id="info-panel" class="content-box">
-                        <div class="monster-name">
-                            <span>{{name}} (Lv. {{level}})</span>
-                            <div class="eltooltip" data-if="npc_element > 0">
-                                <img data-attr-sprite="element_icon" width="20dp" height="18dp"/>
-                                <div class="eltooltiptext">
-                                    <span class="element-name"><str data-attr-element-name="npc_element" data-attr-class="element_icon"/></span>
-                                    <div data-if="npc_element == 1">
-                                        <span><fc_yellow>Strong against: </fc_yellow><fc_green>Neutral, Earth, Wind, Poison</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Water, Ghost</fc_crimson></span>
-                                    </div>
-                                    <div data-if="npc_element == 2">
-                                        <span><fc_yellow>Strong against: </fc_yellow><fc_green>Earth, Ghost</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow><fc_crimson>Water, Holy, Poison</fc_crimson></span>
-                                    </div>
-                                    <div data-if="npc_element == 3">
-                                        <span><fc_yellow>Strong against: </fc_yellow><fc_green>Sorcery, Fire</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow><fc_crimson>Wind, Poison, Ghost</fc_crimson></span>
-                                    </div>
-                                    <div data-if="npc_element == 4">
-                                        <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Wind, Holy</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Sorcery, Fire, Ghost</fc_crimson></span>
-                                    </div>
-                                    <div data-if="npc_element == 5">
-                                        <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Water, Poison</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Sorcery, Earth, Holy</fc_crimson></span>
-                                    </div>
-                                    <div data-if="npc_element == 6">
-                                        <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Neutral, Fire, Wind, Ghost</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Earth, Poison</fc_crimson></span>
-                                    </div>
-                                    <div data-if="npc_element == 7">
-                                        <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Neutral, Fire, Water, Holy</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Sorcery, Wind</fc_crimson></span>
-                                    </div>
-                                    <div data-if="npc_element == 8">
-                                        <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Neutral, Sorcery, Water, Earth</fc_green></span><br/>
-                                        <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Fire, Holy</fc_crimson></span>
+                    <div id="info-panel">
+                        <div id="monster-header">
+                            <div class="monster-name">
+                                <div class="monster-name-label">
+                                    <span class="monster-name-text">{{name}}</span>
+                                    <div class="monster-name-tooltip">{{name}} (Lv. {{level}})</div>
+                                </div>
+                                <div class="monster-details">
+                                    <span class="monster-level">(Lv. {{level}})</span>
+                                    <div class="eltooltip" data-if="npc_element > 0">
+                                        <img data-attr-sprite="element_icon" width="20dp" height="18dp"/>
+                                        <div class="eltooltiptext">
+                                            <span class="element-name"><str data-attr-element-name="npc_element" data-attr-class="element_icon"/></span>
+                                            <div data-if="npc_element == 1">
+                                                <span><fc_yellow>Strong against: </fc_yellow><fc_green>Neutral, Earth, Wind, Poison</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Water, Ghost</fc_crimson></span>
+                                            </div>
+                                            <div data-if="npc_element == 2">
+                                                <span><fc_yellow>Strong against: </fc_yellow><fc_green>Earth, Ghost</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow><fc_crimson>Water, Holy, Poison</fc_crimson></span>
+                                            </div>
+                                            <div data-if="npc_element == 3">
+                                                <span><fc_yellow>Strong against: </fc_yellow><fc_green>Sorcery, Fire</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow><fc_crimson>Wind, Poison, Ghost</fc_crimson></span>
+                                            </div>
+                                            <div data-if="npc_element == 4">
+                                                <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Wind, Holy</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Sorcery, Fire, Ghost</fc_crimson></span>
+                                            </div>
+                                            <div data-if="npc_element == 5">
+                                                <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Water, Poison</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Sorcery, Earth, Holy</fc_crimson></span>
+                                            </div>
+                                            <div data-if="npc_element == 6">
+                                                <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Neutral, Fire, Wind, Ghost</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Earth, Poison</fc_crimson></span>
+                                            </div>
+                                            <div data-if="npc_element == 7">
+                                                <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Neutral, Fire, Water, Holy</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Sorcery, Wind</fc_crimson></span>
+                                            </div>
+                                            <div data-if="npc_element == 8">
+                                                <span><fc_yellow>Strong against: </fc_yellow> <fc_green>Neutral, Sorcery, Water, Earth</fc_green></span><br/>
+                                                <span><fc_yellow>Weak against: </fc_yellow> <fc_crimson>Fire, Holy</fc_crimson></span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="stat-row center">
                             <gauge id="health" class="horizontal-lg-lg red" data-attr-gvalue="hp" data-attr-gmax="max_hp" number-format="shorten">
                                 <template src="gauge-info-vmp" />
                             </gauge>
@@ -322,16 +374,18 @@
                             <span class="stat-title">Combat Stats</span>
                         </div>
                         <div id="stats">
-                            <div class="stat-column">
-                                <div class="stat-line"><span class="stat-name">Attack</span><span class="stat-value"><label class="custom"><span class="stat">{{attack_power}}</span></label></span></div>
-                                <div class="stat-line"><span class="stat-name">Accuracy</span><span class="stat-value"><label class="custom"><span class="stat">{{accuracy}}</span></label></span></div>
-                                <div class="stat-line"><span class="stat-name">Critical</span><span class="stat-value"><label class="custom"><span class="stat">{{critical}}</span></label></span></div>
-                                <div class="stat-line"><span class="stat-name">Defense</span><span class="stat-value"><label class="custom"><span class="stat">{{defense}}</span></label></span></div>
+                            <div class="stat-column content-box ui-section">
+                                <div class="ui-section-title ui-section-heading">Attack</div>
+                                <div class="stat-line"><span class="stat-name">Attack</span><span class="stat-value">{{attack_power}}</span></div>
+                                <div class="stat-line"><span class="stat-name">Accuracy</span><span class="stat-value">{{accuracy}}</span></div>
+                                <div class="stat-line"><span class="stat-name">Critical</span><span class="stat-value">{{critical}}</span></div>
                             </div>
-                            <div class="stat-column">
-                                <div class="stat-line"><span class="stat-name">Magic Defense</span><span class="stat-value"><label class="custom"><span class="stat">{{magic_defense}}</span></label></span></div>
-                                <div class="stat-line"><span class="stat-name">Dodge</span><span class="stat-value"><label class="custom"><span class="stat">{{dodge}}</span></label></span></div>
-                                <div class="stat-line"><span class="stat-name">Mov. Speed</span><span class="stat-value"><label class="custom"><span class="stat">{{mov_speed}}</span></label></span></div>
+                            <div class="stat-column content-box ui-section">
+                                <div class="ui-section-title ui-section-heading">Defense</div>
+                                <div class="stat-line"><span class="stat-name">Defense</span><span class="stat-value">{{defense}}</span></div>
+                                <div class="stat-line"><span class="stat-name">Magic Defense</span><span class="stat-value">{{magic_defense}}</span></div>
+                                <div class="stat-line"><span class="stat-name">Dodge</span><span class="stat-value">{{dodge}}</span></div>
+                                <div class="stat-line"><span class="stat-name">Mov. Speed</span><span class="stat-value">{{mov_speed}}</span></div>
                             </div>
                         </div>
                         <div class="stat-row center">

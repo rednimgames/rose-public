@@ -25,14 +25,14 @@
         <div data-model="npc-dialog">
             <div class="npc-message content-box ui-section">
                 <div class="npc-portrait" data-if="portrait != ''"><img id="npc-portrait" data-attr-src="portrait" /></div>
-                <div id="npc-script-scroll"><str id="npc-script" data-attr-legacy-text="text" /></div>
+                <div id="npc-script-scroll"><str id="npc-script" legacy-color-3="#e5ca83" legacy-color-14="#e5ca83" data-attr-legacy-text="text" /></div>
             </div>
             <div class="content-box ui-section">
                 <div id="npc-choices">
                     <button class="ui-list-row npc-answer" data-for="answer : answers" data-attr-id="'npc-answer-' + answer.index" data-attr-onclick="answer.action" data-class-selected="selected == answer.index" data-attrif-disabled="!ready">
                         <span class="npc-number">{{answer.index + 1}}.</span>
                         <span class="npc-icon"><img data-if="answer.sprite != ''" data-attr-sprite="answer.sprite" /></span>
-                        <str class="npc-answer-text" data-attr-legacy-text="answer.text" />
+                        <str class="npc-answer-text" legacy-color-3="#e5ca83" legacy-color-14="#e5ca83" data-attr-legacy-text="answer.text" />
                     </button>
                 </div>
             </div>

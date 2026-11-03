@@ -1,6 +1,6 @@
 @spritesheet theme
 {
-    src: /data/ui/themes/rose/imgs/gauge.dds;
+    src: ../imgs/gauge.dds;
     
     /* Sprite name caption: *gauge-<color>-<width size>-<height size> */
 

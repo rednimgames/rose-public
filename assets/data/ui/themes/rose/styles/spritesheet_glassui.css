@@ -1,6 +1,6 @@
 @spritesheet theme
 {
-    src: /data/ui/themes/rose/imgs/glassui_0.dds;
+    src: ../imgs/glassui_0.dds;
 
     /* Window SMALL */
     window-sm-tl: 316px 1px 12px 21px;
@@ -411,8 +411,104 @@
 }
 
 @spritesheet group-manager {
-    src: /data/ui/themes/rose/imgs/group_manager.dds;
+    src: ../imgs/group_manager.dds;
     button-group-manager-n: 0px 0px 34px 30px;
     button-group-manager-h: 34px 0px 34px 30px;
     button-group-manager-a: 68px 0px 34px 30px;
+}
+
+/* Shared approved button, toggle, slider and scrollbar artwork. */
+@spritesheet rose-controls
+{
+    src: ../imgs/controls.tga;
+    matched-thumb-c-h: 2px 2px 1px 24px;
+    matched-thumb-c-n: 34px 2px 1px 24px;
+    matched-thumb-c-p: 66px 2px 1px 24px;
+    matched-thumb-l-h: 98px 2px 11px 24px;
+    matched-thumb-l-n: 130px 2px 11px 24px;
+    matched-thumb-l-p: 162px 2px 11px 24px;
+    matched-thumb-r-h: 194px 2px 11px 24px;
+    matched-thumb-r-n: 226px 2px 11px 24px;
+    matched-thumb-r-p: 2px 34px 11px 24px;
+    matched-track-c: 34px 34px 1px 10px;
+    matched-track-l: 66px 34px 6px 10px;
+    matched-track-r: 98px 34px 5px 10px;
+    pal-scrollbar-b: 130px 34px 10px 6px;
+    pal-scrollbar-c: 162px 34px 10px 1px;
+    pal-scrollbar-l: 194px 34px 10px 5px;
+    pal-slidebar-button-d: 226px 34px 30px 24px;
+    pal-slidebar-c: 2px 66px 1px 10px;
+    pal-slidebar-l: 34px 66px 6px 10px;
+    pal-slidebar-r: 66px 66px 6px 10px;
+    radio-disabled: 98px 66px 20px 20px;
+    radio-disabled-on: 130px 66px 20px 20px;
+    radio-hover: 162px 66px 20px 20px;
+    radio-off: 194px 66px 20px 20px;
+    radio-on: 226px 66px 20px 20px;
+    radio-pressed: 2px 98px 20px 20px;
+    red-scale-h: 34px 98px 30px 24px;
+    red-scale-n: 66px 98px 30px 24px;
+    red-scale-p: 98px 98px 30px 24px;
+    rw-close-d: 130px 98px 24px 26px;
+    rw-close-h: 162px 98px 24px 26px;
+    rw-close-n: 194px 98px 24px 26px;
+    rw-close-p: 226px 98px 24px 26px;
+    rw-scrollbar-button-b-h: 2px 130px 24px 11px;
+    rw-scrollbar-button-b-n: 34px 130px 24px 11px;
+    rw-scrollbar-button-b-p: 66px 130px 24px 11px;
+    rw-scrollbar-button-c-h: 98px 130px 24px 1px;
+    rw-scrollbar-button-c-n: 130px 130px 24px 1px;
+    rw-scrollbar-button-c-p: 162px 130px 24px 1px;
+    rw-scrollbar-button-t-h: 194px 130px 24px 11px;
+    rw-scrollbar-button-t-n: 226px 130px 24px 11px;
+    rw-scrollbar-button-t-p: 2px 162px 24px 11px;
+    rw-settings-d: 34px 162px 26px 24px;
+    rw-settings-h: 66px 162px 26px 24px;
+    rw-settings-n: 98px 162px 26px 24px;
+    rw-settings-p: 130px 162px 26px 24px;
+    rw-trash-d: 162px 162px 24px 26px;
+    rw-trash-h: 194px 162px 24px 26px;
+    rw-trash-n: 226px 162px 24px 26px;
+    rw-trash-p: 2px 194px 24px 26px;
+    rw-window-title-close-d: 34px 194px 24px 26px;
+    rw-window-title-close-h: 66px 194px 24px 26px;
+    rw-window-title-close-n: 98px 194px 24px 26px;
+    rw-window-title-close-p: 130px 194px 24px 26px;
+    sq-down-d: 162px 194px 20px 20px;
+    sq-down-h: 194px 194px 20px 20px;
+    sq-down-n: 226px 194px 20px 20px;
+    sq-down-p: 2px 226px 20px 20px;
+    sq-left-d: 34px 226px 20px 20px;
+    sq-left-h: 66px 226px 20px 20px;
+    sq-left-n: 98px 226px 20px 20px;
+    sq-left-p: 130px 226px 20px 20px;
+    sq-minus-d: 162px 226px 20px 20px;
+    sq-minus-h: 194px 226px 20px 20px;
+    sq-minus-n: 226px 226px 20px 20px;
+    sq-minus-p: 2px 258px 20px 20px;
+    sq-plus-d: 34px 258px 20px 20px;
+    sq-plus-h: 66px 258px 20px 20px;
+    sq-plus-n: 98px 258px 20px 20px;
+    sq-plus-p: 130px 258px 20px 20px;
+    sq-right-d: 162px 258px 20px 20px;
+    sq-right-h: 194px 258px 20px 20px;
+    sq-right-n: 226px 258px 20px 20px;
+    sq-right-p: 2px 290px 20px 20px;
+    sq-up-d: 34px 290px 20px 20px;
+    sq-up-h: 66px 290px 20px 20px;
+    sq-up-n: 98px 290px 20px 20px;
+    sq-up-p: 130px 290px 20px 20px;
+    toggle-button-disabled: 162px 290px 25px 20px;
+    toggle-button-off: 194px 290px 25px 20px;
+    toggle-button-off-h: 226px 290px 25px 20px;
+    toggle-button-on: 2px 322px 25px 20px;
+    toggle-button-on-h: 34px 322px 25px 20px;
+    toggle-button-on-p: 66px 322px 25px 20px;
+    toggle-input-disabled: 98px 322px 20px 20px;
+    toggle-input-off: 130px 322px 20px 20px;
+    toggle-input-off-h: 162px 322px 20px 20px;
+    toggle-input-off-p: 194px 322px 20px 20px;
+    toggle-input-on: 226px 322px 20px 20px;
+    toggle-input-on-h: 2px 354px 20px 20px;
+    toggle-input-on-p: 34px 354px 20px 20px;
 }

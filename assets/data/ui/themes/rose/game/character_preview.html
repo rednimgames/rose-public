@@ -73,12 +73,17 @@
             }
 
             #reset-button-container > button {
-                min-width: 100dp;
+                min-width: 0;
+                height: 24dp;
+                padding: 0dp 19dp;
+                font-size: 13dp;
+                line-height: 22dp;
+                white-space: nowrap;
             }
         </style>
     </head>
 
-    <body id="game-character-preview" template="window-resizeable" data-model="character-preview">
+    <body open-sound="5" close-sound="4" id="game-character-preview" template="window-resizeable" data-model="character-preview">
         <character-preview id="preview-model"
             yaw="20" pitch="15" distance="3.5" offset-z="0.9"
             data-attr-gender="character.gender"

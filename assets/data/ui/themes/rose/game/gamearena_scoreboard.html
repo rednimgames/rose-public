@@ -67,6 +67,9 @@
                 max-width: 680dp; /* 85dp x 8 cols */
             }
 
+            /* Flex descendants snap separately; keep one physical pixel of fit space. */
+            #headers-center, #data-center { padding-right: 1px; }
+
             #data-right {
                 flex: none;
             }
@@ -121,29 +124,14 @@
             }
 
             #teams {
-                height: 22dp;
                 margin-top: 5dp;
+                margin-bottom: 15dp;
             }
 
-            .team-btn {
-                border-top: 2dp #555;
-                border-left: 2dp #555;
-                border-right: 2dp #555;
-                border-top-left-radius: 4dp;
-                border-top-right-radius: 4dp;
-                padding: 4dp 15dp;
-                height: 20dp;
-                margin-right: 2dp;
-            }
-
-            .team-btn:hover {
-                background-color: #333;
-            }
-
-            .team-btn-selected {
-                border-top: 2dp #b22c00;
-                border-left: 2dp #b22c00;
-                border-right: 2dp #b22c00;
+            #teams > .ui-tab {
+                flex: none;
+                padding-left: 15dp;
+                padding-right: 15dp;
             }
         </style>
     </head>
@@ -151,27 +139,25 @@
         <!-- Content-->
         <div id="scoreboard" data-model="gamearena_scoreboard_data">
             <!-- Teams -->
-            <div id="teams">
-                <a
-                    class="team-btn"
+            <div id="teams" class="ui-tab-strip">
+                <tab
+                    class="ui-tab"
                     index="-1"
-                    data-class-team-btn-selected="selected_team_id == -1"
+                    data-class-selected="selected_team_id == -1"
                     onclick="scoreboard_select_team"
                 >
                     <str string-id="1068">All</str>
-                </a>
-                <a
-                    class="team-btn"
+                </tab>
+                <tab
+                    class="ui-tab"
                     data-for="team: teams"
                     data-attr-index="team.id"
-                    data-class-team-btn-selected="selected_team_id == team.id"
+                    data-class-selected="selected_team_id == team.id"
                     onclick="scoreboard_select_team"
                 >
                     {{ team.name }}
-                </a>
+                </tab>
             </div>
-
-            <hr style="margin-bottom: 15dp" />
 
             <!-- Headers-->
             <div id="headers">

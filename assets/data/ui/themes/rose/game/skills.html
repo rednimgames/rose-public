@@ -8,10 +8,14 @@
         <link type="text/rcss" href="../styles/components.css" />
         <style>
             body { width: 450dp; max-width: 95vw; }
+            #skills #window-content { padding: 4dp; }
             body.reset-mode .window-title-close { display: none; }
-            .skills-tabs, .skills-pages { flex-wrap: wrap; }
-            .skills-tabs > button.default { min-width: 62dp; }
-            .skills-pages > button.default { min-width: 92dp; }
+            .skills-tab-row { height: auto; min-height: 24dp; }
+            .skills-tab-row > .ui-tab { height: auto; min-height: 24dp; white-space: normal; tab-index: auto; }
+            .skills-tab-row.skills-pair > .ui-tab { flex: 0 1 auto; }
+            .skills-tab-row.skills-single { border-bottom-width: 0; }
+            .skills-tab-row > .ui-tab[disabled] { focus: none; tab-index: none; }
+            .skills-tab-label { flex: 1; min-height: 24dp; line-height: 24dp; padding-left: 4dp; font-size: 13dp; font-weight: 820; color: rgb(255, 112, 102); cursor: normal; focus: none; }
             .skills-summary { margin: 8dp 0; }
             .skills-summary > .ui-section-title { margin-bottom: 0; }
             .skills-job-description { max-height: 90dp; overflow-y: auto; margin-bottom: 8dp; white-space: pre-line; text-align: left; }
@@ -30,10 +34,11 @@
             .skills-reset-timer { margin-top: 8dp; color: rgb(255, 247, 191); }
         </style>
     </head>
-    <body template="window-fixed-size" id="skills">
+    <body open-sound="3" close-sound="4" template="window-fixed-size" id="skills">
         <div id="skills-model" data-model="skills">
-            <div class="skills-tabs ui-tabs">
-                <button class="default" data-for="tab : tabs" data-attr-id="'skills-tab-' + tab.id" data-attr-onclick="'tab:' + tab.id" data-class-selected="selected_tab == tab.id" data-attrif-disabled="!tab.enabled">{{tab.label}}</button>
+            <div id="skills-tabs" class="skills-tab-row ui-tab-strip" data-class-skills-single="tabs.size == 1" data-class-skills-pair="tabs.size == 2">
+                <label class="skills-tab-label" data-for="tab : tabs" data-if="tabs.size == 1">{{tab.label}}</label>
+                <tab class="ui-tab" data-for="tab : tabs" data-if="tabs.size > 1" data-attr-id="'skills-tab-' + tab.id" data-attr-onclick="'tab:' + tab.id" data-class-selected="selected_tab == tab.id" data-attrif-disabled="!tab.enabled">{{tab.label}}</tab>
             </div>
             <div class="skills-summary ui-detail-row">
                 <span class="ui-section-title">{{job_name}}</span>
@@ -41,8 +46,9 @@
                 <span class="ui-detail-value" data-if="selected_tab == 5"><str string-id="46">Clan Points</str>: {{clan_points}}</span>
             </div>
             <div class="skills-job-description ui-status" data-if="selected_tab == 1">{{job_description}}</div>
-            <div class="skills-pages ui-tabs">
-                <button class="default" data-for="page : pages" data-attr-id="'skills-page-' + page.id" data-attr-onclick="'page:' + page.id" data-class-selected="selected_page == page.id" data-attrif-disabled="!page.enabled">{{page.label}}</button>
+            <div id="skills-pages" class="skills-tab-row ui-tab-strip" data-class-skills-single="pages.size == 1" data-class-skills-pair="pages.size == 2">
+                <label class="skills-tab-label" data-for="page : pages" data-if="pages.size == 1">{{page.label}}</label>
+                <tab class="ui-tab" data-for="page : pages" data-if="pages.size > 1" data-attr-id="'skills-page-' + page.id" data-attr-onclick="'page:' + page.id" data-class-selected="selected_page == page.id" data-attrif-disabled="!page.enabled">{{page.label}}</tab>
             </div>
             <div id="skills-scroll" class="content-box ui-section">
                 <div id="skills-tree-pane">

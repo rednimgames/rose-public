@@ -10,11 +10,14 @@
 
         <style>
             body {
-                width: 300dp;
+                width: 360dp;
+                font-size: 13dp;
             }
 
-            .title {
-                margin: 5dp;
+            #window-title-text {
+                height: 24dp;
+                padding-right: 28dp;
+                white-space: nowrap;
             }
 
             .slot-custom {
@@ -27,25 +30,32 @@
             #main-container {
                 display: flex;
                 flex-direction: column;
-                margin: 5dp;
-                gap: 5dp;
+                margin: 3dp;
+                gap: 3dp;
             }
 
             .sub-container {
-                padding: 5dp;
+                padding: 4dp;
             }
 
             .inner-container {
-                margin: 5dp;
-                width: 100%;
+                margin-top: 2dp;
                 display: flex;
                 flex-direction: row;
                 align-items: center;
                 justify-content: flex-start;
             }
 
+            .materials-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6dp;
+                margin-top: 2dp;
+            }
+
             .material-container {
-                margin: 5dp;
+                gap: 4dp;
                 display: flex;
                 flex-direction: row;
                 justify-content: space-evenly;
@@ -53,7 +63,7 @@
             }
 
             .enhancer-container {
-                margin: 5dp;
+                margin-top: 2dp;
                 display: flex;
                 flex-direction: row;
                 justify-content: center;
@@ -62,7 +72,6 @@
             }
 
             .zulie-container {
-                margin: 5dp;
                 display: flex;
                 flex-direction: row;
                 justify-content: center;
@@ -70,26 +79,49 @@
             }
 
             .risk-container {
-                margin: 5dp;
                 display: flex;
                 flex-direction: column;
-                justify-content: center;
+                gap: 4dp;
+            }
+
+            .risk-controls {
+                display: flex;
                 align-items: center;
+                gap: 8dp;
+            }
+
+            .risk-controls > .sub-title {
+                white-space: nowrap;
+                flex-shrink: 0;
             }
 
             .reinforce-container {
-                margin: 5dp;
                 display: flex;
-                flex-direction: column;
                 justify-content: center;
                 align-items: center;
+                gap: 8dp;
+            }
+
+            .reinforce-container label.custom {
+                width: 60dp;
+            }
+
+            button.default.accept {
+                min-width: 0;
+                width: 100dp;
+                height: 24dp;
+                padding: 0dp 7dp;
+                line-height: 22dp;
+                font-size: 13dp;
+                white-space: nowrap;
+                flex-shrink: 0;
             }
 
             label.item-name {
                 text-align: center;
-                margin-left: 5dp;
-                margin-right: 11dp;
+                margin-left: 4dp;
                 flex: 1;
+                min-width: 0;
             }
 
             label.custom {
@@ -106,14 +138,22 @@
             }
 
             .warn-text {
-                margin: 5dp;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
+                display: block;
+            }
+
+            .warn-text + .warn-text {
+                margin-top: 4dp;
+            }
+
+            .warn-text img {
+                vertical-align: middle;
+                margin-right: 4dp;
             }
 
             .warn-container {
-                margin: 5dp;
+                padding: 5dp 6dp;
+                font-size: 14dp;
+                line-height: 18dp;
                 border-radius: 5dp;
                 background-color: #0000008b;
                 border-width: 1dp;
@@ -129,11 +169,23 @@
             }
 
             select#risk-level {
-                width: 120dp;
+                box-sizing: border-box;
+                flex: 1;
+                min-width: 0;
+                height: 24dp;
+                padding: 0 5dp;
+                line-height: 22dp;
+                font-size: 13dp;
+                flex-shrink: 0;
+            }
+
+            select#risk-level option {
+                font-size: 13dp;
+                line-height: 24dp;
             }
 
             select option:not(option[disabled]):hover>* {
-                color: #f39c12;
+                color: white;
             }
         </style>
     </head>
@@ -159,19 +211,21 @@
                 <span class="sub-title">
                     <str string-id="1305" />
                 </span>
-                <div class="material-container">
-                    <item-slot class="default" id="material-1" />
-                    <item-slot class="default" id="material-2" />
-                    <item-slot class="default" id="material-3" />
-                    <item-slot class="default" id="material-4" />
-                </div>
-                <div class="zulie-container">
-                    <span>+ </span>
-                    <button class="zulie" disabled></button>
-                    <label class="custom">
-                        <span data-class-color-red="!has_enough_money && require_money > 0">{{
-                            format_money(require_money) }}</span>
-                    </label>
+                <div class="materials-row">
+                    <div class="material-container">
+                        <item-slot class="default" id="material-1" />
+                        <item-slot class="default" id="material-2" />
+                        <item-slot class="default" id="material-3" />
+                        <item-slot class="default" id="material-4" />
+                    </div>
+                    <div class="zulie-container">
+                        <span>+ </span>
+                        <button class="zulie" disabled></button>
+                        <label class="custom">
+                            <span data-class-color-red="!has_enough_money && require_money > 0">{{
+                                format_money(require_money) }}</span>
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -198,26 +252,28 @@
 
             <!-- Risk Level -->
             <div class="risk-container">
-                <span class="sub-title">
-                    <fc_gold>Risk Level </fc_gold>
-                    <div class="tooltip" style="font-size: 12dp;">
-                        <fc_gray>(?)</fc_gray>
-                        <span class="tooltiptext">
-                            <fc_yellow>Increase your success rate by taking more risks.</fc_yellow>
-                        </span>
-                    </div>
-                </span>
-                <select id="risk-level" data-value="risk_level" onchange="set_risk_level" data-attrif-disabled="!is_ready">
-                    <option value="0" selected>
-                        <fc_green>No Risk</fc_green>
-                    </option>
-                    <option value="1" data-attrif-disabled="base_success_rate > 75">
-                        <fc_gold>Medium (+15%)</fc_gold>
-                    </option>
-                    <option value="2" data-attrif-disabled="base_success_rate > 60">
-                        <fc_red>High (+30%)</fc_red>
-                    </option>
-                </select>
+                <div class="risk-controls">
+                    <span class="sub-title">
+                        <fc_gold>Risk Level </fc_gold>
+                        <div class="tooltip" style="font-size: 12dp;">
+                            <fc_gray>(?)</fc_gray>
+                            <span class="tooltiptext">
+                                <fc_yellow>Increase your success rate by taking more risks.</fc_yellow>
+                            </span>
+                        </div>
+                    </span>
+                    <select id="risk-level" data-value="risk_level" onchange="set_risk_level" data-attrif-disabled="!is_ready">
+                        <option value="0" selected>
+                            <fc_green>No Risk</fc_green>
+                        </option>
+                        <option value="1" data-attrif-disabled="base_success_rate > 75">
+                            <fc_gold>Medium (+15%)</fc_gold>
+                        </option>
+                        <option value="2" data-attrif-disabled="base_success_rate > 60">
+                            <fc_red>High (+30%)</fc_red>
+                        </option>
+                    </select>
+                </div>
 
                 <div class="warn-container">
                     <div class="warn-text" data-if="risk_level == 0 && is_ready">
@@ -234,10 +290,10 @@
                     </div>
 
                     <div class="warn-text">
-                        <span style="font-size: 12dp; color: #ff0;" data-if="risk_level == 0 && base_success_rate < 75">
+                        <span style="color: #ff0;" data-if="risk_level == 0 && base_success_rate < 75">
                             <b>Note: </b>Higher risk levels can only be applied if total success rate remains under <b>90%</b>.
                         </span>
-                        <span style="font-size: 12dp; color: #0f0;" data-if="risk_level == 0 && base_success_rate >= 75">
+                        <span style="color: #0f0;" data-if="risk_level == 0 && base_success_rate >= 75">
                             <b>Note: </b>Risk level ignored because total success rate is greater than or equal to <b>90%</b>.
                         </span>
                     </div>

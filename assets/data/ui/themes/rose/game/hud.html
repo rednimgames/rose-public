@@ -113,7 +113,7 @@
     </head>
 
     <body id="hud" onclick="self-target">
-        <handle data-model="character" class="window-title" style="cursor: default" id="window-title-text">{{name}}</handle>
+        <handle data-model="character" class="window-title" move_target="#document" ondragstart="drag-start" ondragend="drag-end" id="window-title-text">{{name}}</handle>
         <div class="container">
             <div class="hud" data-model="character">
                 <div class="window-fixed-size">

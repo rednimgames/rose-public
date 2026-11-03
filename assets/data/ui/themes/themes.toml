@@ -1,0 +1,3 @@
+# Built-in themes packed in the VFS, which cannot be listed. The first is the base
+# theme: startup documents and the client's fallback fonts come from it.
+builtin = ["rose"]

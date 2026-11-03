@@ -208,6 +208,10 @@ render = function(reset_scroll)
     for _, sort in ipairs({'featured', 'name'}) do el('mall-sort-' .. sort):SetClass('active', state.sort == sort) end
     el('mall-grid'):SetClass('active', state.layout == 'grid' and not narrow)
     el('mall-list'):SetClass('active', state.layout == 'list' or narrow)
+    -- Narrow windows force List view. Keep the preferred layout for widening,
+    -- but do not offer a Grid button that cannot change the visible layout.
+    if narrow then el('mall-grid'):SetAttribute('disabled', 'disabled') else el('mall-grid'):RemoveAttribute('disabled') end
+    el('mall-grid'):SetAttribute('mall-tooltip', narrow and 'Grid view needs a wider window' or 'Grid View')
     if state.loading then el('mall-refresh'):SetAttribute('disabled', 'disabled') else el('mall-refresh'):RemoveAttribute('disabled') end
     render_nav()
     render_premium()
@@ -348,7 +352,12 @@ el('mall-search'):AddEventListener('change', function(event)
 end)
 el('mall-more'):AddEventListener('click', function()
     local items = el('mall-items')
-    items.scroll_top = items.scroll_top + math.max(1, items.client_height * 0.75)
+    -- A view change may still be restoring its previous position. Use that
+    -- position once, then let this explicit scroll win over the pending restore.
+    local top = pending_scroll and pending_scroll.value or items.scroll_top
+    pending_scroll = nil
+    items.scroll_top = math.min(items.scroll_height - items.client_height,
+        top + math.max(1, items.client_height * 0.75))
 end)
 document:AddEventListener('click', function(event)
     local target = event.target_element
@@ -374,7 +383,13 @@ document:AddEventListener('click', function(event)
         if category then navigate(tonumber(category), tonumber(target:GetAttribute('data-subcategory'))); return end
         local sort, layout = target:GetAttribute('data-sort'), target:GetAttribute('data-layout')
         if sort then state.sort = sort; render(false); return end
-        if layout then state.layout = layout; render(false); return end
+        if layout then
+            if not target:HasAttribute('disabled') and state.layout ~= layout then
+                state.layout = layout
+                render(false)
+            end
+            return
+        end
         local listing = target:GetAttribute('listing')
         if listing then select_item(tonumber(listing)); return end
         target = target.parent_node
@@ -440,9 +455,20 @@ document:AddEventListener('mall-tick', function(event)
         pending_scroll.frames = pending_scroll.frames - 1
         if pending_scroll.frames == 0 then items.scroll_top = pending_scroll.value; pending_scroll = nil end
     end
-    el('mall-more'):SetClass('visible', state.ready and not state.loading and
-        items.scroll_height > items.client_height + 1 and
-        items.scroll_top + items.client_height < items.scroll_height - 1)
+    -- Compare with the full area, not the viewport reduced by the More button,
+    -- so reserving its row cannot toggle the layout on successive frames.
+    local overflow = state.ready and not state.loading and
+        items.scroll_height > el('mall-items-area').client_height + 1
+    el('mall-items-area'):SetClass('scrollable', overflow)
+    el('mall-more'):SetClass('visible', overflow)
+    local more = el('mall-more')
+    if not overflow or items.scroll_top + items.client_height >= items.scroll_height - 1 then
+        more:SetAttribute('disabled', 'disabled')
+        more:SetAttribute('mall-tooltip', 'End of this list')
+    else
+        more:RemoveAttribute('disabled')
+        more:SetAttribute('mall-tooltip', 'Scroll down to see more items')
+    end
     local purchases = el('mall-purchases-side')
     purchases:SetClass('active', event.parameters.purchases_open == true)
     purchases:SetAttribute('aria-expanded', event.parameters.purchases_open and 'true' or 'false')

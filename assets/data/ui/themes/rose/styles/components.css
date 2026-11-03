@@ -19,16 +19,17 @@ body #window-content {
     flex: 1;
     min-width: 0;
     height: 28dp;
-    padding: 2dp 6dp;
+    padding: 1dp 5dp;
     line-height: 24dp;
     font-size: 13dp;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.ui-tabs > button.active, .ui-tabs > button.selected {
+.ui-tabs > button.active:not([disabled]), .ui-tabs > button.selected:not([disabled]) {
     color: yellow;
-    decorator: tiled-horizontal(button-active-l, button-active-c, button-active-r);
+    decorator: vertical-gradient(rgb(128,62,44) rgb(63,17,8));
+    border-color: rgb(190,64,53);
 }
 
 .ui-slot-grid {
@@ -149,7 +150,7 @@ button.ui-icon-choice.selected { border-color: yellow; }
 }
 .ui-list-row:hover, .ui-list > listbox-item:not([disabled]):not([selected]):hover { background: rgba(255, 255, 255, 20); }
 .ui-list-row.selected, .ui-list > listbox-item:not([disabled])[selected] { background: rgba(255, 225, 120, 35); color: yellow; }
-.ui-choice-row { display: flex; align-items: center; gap: 8dp; margin-top: 8dp; font-size: 13dp; }
+.ui-choice-row { display: flex; align-items: center; gap: 4dp; margin-top: 8dp; font-size: 13dp; }
 .ui-choice-row input { flex-shrink: 0; margin: 0; }
 .ui-choice-row str { flex: 1; }
 .ui-range-setting { margin-top: 12dp; font-size: 13dp; }
@@ -208,9 +209,15 @@ gauge.character-mana, gauge.character-shield { display: block; width: 120dp; hei
 
 /* Small world labels share passive positioning; shop signs use their legacy artwork. */
 body.ui-world-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-.dropped-item { background: rgba(24, 24, 24, 225); border-radius: 3dp; }
+.dropped-item { background-color: transparent; border-radius: 3dp; }
 
 /* Native icon strips and descriptive popups use the shared spacing and type scale. */
 .ui-icon-strip { gap: 4dp; }
 .ui-tooltip-surface { padding: 8dp; background: rgba(24, 24, 24, 240); border: 1dp rgba(134, 134, 134, 191); border-radius: 3dp; font-size: 14dp; line-height: 20dp; font-effect: outline(1dp black); white-space: pre-wrap; word-break: break-word; }
 .tooltip-line .heading, .skill-tooltip-name { font-size: 16dp; line-height: 24dp; font-weight: 820; }
+
+.ui-tabs > button.active:not([disabled]):active, .ui-tabs > button.selected:not([disabled]):active { decorator: vertical-gradient(rgb(49,13,6) rgb(91,35,22)); color: yellow; border-color: rgb(110,37,23); border-top-color: rgb(45,11,5); border-bottom-color: rgb(190,64,53); border-right-color: rgb(169,60,42); }
+
+.ui-tabs > button.default { color: white; }
+
+.ui-tabs > button.default[disabled] { color: rgb(143,137,119); }

@@ -4,27 +4,31 @@
     <link type="text/template" href="../templates/window-fixed-size.html" />
     <link type="text/rcss" href="../styles/components.css" />
     <style>
-        body { width: 740dp; max-width: 94vw; }
-        .group-columns { display: flex; gap: 10dp; height: 480dp; max-height: 70vh; min-height: 280dp; }
+        body { width: 550dp; max-width: 94vw; }
+        #group-manager #window-content { padding: 6dp; }
+        #group-manager button.default { min-width: 0; height: 24dp; padding: 0dp 7dp; line-height: 22dp; font-size: 13dp; white-space: nowrap; }
+        .group-columns { display: flex; gap: 6dp; height: 340dp; max-height: 70vh; min-height: 280dp; }
         .group-roster { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-        .group-directory { width: 270dp; flex: 0 0 37%; min-width: 215dp; display: flex; flex-direction: column; }
-        .group-heading { display: flex; justify-content: space-between; padding: 8dp; flex-shrink: 0; }
+        .group-directory { width: 225dp; flex: 0 0 225dp; min-width: 215dp; display: flex; flex-direction: column; }
+        .group-heading { display: flex; justify-content: space-between; padding: 6dp; flex-shrink: 0; }
         .group-heading .ui-section-title { margin: 0; }
         .group-scroll { flex: 1; min-height: 0; overflow-y: auto; }
         .group-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .group-job { width: 78dp; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .group-level { width: 32dp; text-align: right; flex-shrink: 0; }
+        .group-job { width: 72dp; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .group-level { width: 24dp; text-align: right; flex-shrink: 0; }
         .group-leader { width: 12dp; color: yellow; flex-shrink: 0; }
+        .group-roster .ui-list-row { min-height: 24dp; padding: 2dp 4dp; gap: 4dp; }
         .group-row { cursor: hand; }
-        .group-empty { padding: 24dp 8dp; }
-        .group-actions { display: flex; flex-wrap: wrap; gap: 6dp; padding: 8dp; flex-shrink: 0; }
-        .group-actions button { flex: 1 0 46%; min-width: 150dp; font-size: 13dp; padding: 4dp 8dp; white-space: nowrap; }
-        .group-invite-entry { display: flex; gap: 6dp; padding: 0 8dp 8dp; flex-shrink: 0; }
-        .group-invite-entry input { flex: 1; width: 100dp; min-width: 0; }
-        .group-invite-entry button, .group-directory-row button { min-width: 58dp; font-size: 12dp; }
-        .group-directory-row { display: flex; align-items: center; gap: 6dp; padding: 6dp 8dp; font-size: 13dp; }
-        .group-directory-label { padding: 8dp; margin-bottom: 0; }
-        .group-help { padding: 8dp; }
+        .group-empty { padding: 12dp 6dp; }
+        .group-actions { display: flex; flex-wrap: wrap; gap: 4dp; margin-top: 4dp; padding: 6dp; flex-shrink: 0; }
+        .group-actions button { flex: 1 0 46%; }
+        .group-invite-entry { display: flex; align-items: center; gap: 4dp; padding: 0 6dp 4dp; flex-shrink: 0; }
+        .group-invite-entry input { flex: 1; width: 100dp; min-width: 0; height: 24dp; padding: 2dp 5dp; font-size: 13dp; }
+        .group-invite-entry button.default, .group-directory-row button.default { flex: 0 0 auto; }
+        .group-directory-row { display: flex; align-items: center; gap: 4dp; padding: 3dp 6dp; font-size: 13dp; }
+        .group-directory-row > span { white-space: nowrap; }
+        .group-directory-label { padding: 6dp; margin-bottom: 0; }
+        .group-help { padding: 6dp; }
     </style>
 </head>
 <body template="window-fixed-size" id="group-manager">

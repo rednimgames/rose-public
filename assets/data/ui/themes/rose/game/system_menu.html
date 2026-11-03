@@ -6,16 +6,40 @@
 
         <style>
             body {
-                width: 180dp;
+                width: 148dp;
+                font-size: 13dp;
+                font-effect: outline(1dp black);
             }
 
-            button {
+            #window-title-text {
+                height: 24dp;
+                padding-right: 28dp;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            #window-content {
+                display: flex;
+                flex-direction: column;
+                gap: 2dp;
+                height: auto;
+                padding: 4dp 3dp;
+            }
+
+            button.default {
                 width: 100%;
+                min-width: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 3dp;
+                line-height: 22dp;
+                white-space: nowrap;
             }
         </style>
     </head>
 
-    <body template="window-fixed-size">
+    <body open-sound="3" close-sound="4" template="window-fixed-size">
         <button class="default" onclick="open-options">Options</button>
         <button class="default" onclick="open-support">Support</button>
         <button class="default" onclick="character-select">Character Select</button>

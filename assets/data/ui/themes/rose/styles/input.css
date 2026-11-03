@@ -5,24 +5,30 @@ input[type="text"], input[type="password"], input[type="email"], label.textarea
 {
     box-sizing: border-box;
     height: 28dp;
-    padding: 4dp 6dp;
+    padding: 3dp 5dp;
     font-size: 14dp;
-    decorator: tiled-box(
-        textbox-tb-tl, textbox-tb-t, textbox-tb-tr,
-        textbox-tb-l,  textbox-tb-c, textbox-tb-r,
-        textbox-tb-bl, textbox-tb-b, textbox-tb-br
-    );
+    decorator: none;
     font-effect: none;
+    background-color: rgb(15,15,13);
+    color: rgb(201,195,178);
+    border: 1dp rgb(201,195,178);
+    border-radius: 2dp;
 }
+
+/* Editable text stays white; display-only labels retain their own palette. */
+input[type="text"], input[type="password"], input[type="email"] { color: #fff; }
 
 input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus
 {
     cursor: text;
+    border-color: rgb(190,64,53);
 }
 
-input[type="text"]:disabled
+input[type="text"]:disabled, input[type="password"]:disabled, input[type="email"]:disabled
 {
-    color: #aaa;
+    color: rgb(143,137,119);
+    background-color: rgb(20,20,18);
+    border-color: rgb(54,52,45);
 }
 
 /*
@@ -32,24 +38,27 @@ textarea
 {
     box-sizing: border-box;
     height: 28dp;
-    padding: 4dp 6dp;
+    padding: 3dp 5dp;
     font-size: 14dp;
-    decorator: tiled-box(
-        textbox-tb-tl, textbox-tb-t, textbox-tb-tr,
-        textbox-tb-l,  textbox-tb-c, textbox-tb-r,
-        textbox-tb-bl, textbox-tb-b, textbox-tb-br
-    );
+    decorator: none;
     font-effect: none;
+    background-color: rgb(15,15,13);
+    color: #fff;
+    border: 1dp rgb(201,195,178);
+    border-radius: 2dp;
 }
 
 textarea:focus
 {
     cursor: text;
+    border-color: rgb(190,64,53);
 }
 
 textarea:disabled
 {
-    color: #aaa;
+    color: rgb(143,137,119);
+    background-color: rgb(20,20,18);
+    border-color: rgb(54,52,45);
 }
 
 /*
@@ -57,19 +66,26 @@ textarea:disabled
  */
 input[type="radio"], input[type="checkbox"]
 {
-    decorator: image(radiobutton);
+    width: 20dp;
+    height: 20dp;
+    margin-right: 1dp;
     vertical-align: middle;
-    margin-right: 5dp;
     cursor: hand;
 }
-input[type="radio"]:hover, input[type="checkbox"]:hover
-{
-    decorator: image(radiobutton-hover);
-}
-input[type="radio"]:active, input[type="checkbox"]:active, input[type="checkbox"]:checked, input[type="radio"]:checked
-{
-    decorator: image(radiobutton-active);
-}
+input[type="checkbox"] { decorator: image(toggle-input-off); }
+input[type="checkbox"]:not([disabled]):hover, input[type="checkbox"]:not([disabled]):focus { decorator: image(toggle-input-off-h); }
+input[type="checkbox"]:checked { decorator: image(toggle-input-on); }
+input[type="checkbox"]:checked:not([disabled]):hover, input[type="checkbox"]:checked:not([disabled]):focus { decorator: image(toggle-input-on-h); }
+input[type="checkbox"]:not([disabled]):active { decorator: image(toggle-input-off-p); }
+input[type="checkbox"]:checked:not([disabled]):active { decorator: image(toggle-input-on-p); }
+/* Paint disabled checkboxes empty without changing their bound value. */
+input[type="checkbox"]:disabled, input[type="checkbox"]:disabled:checked { cursor: normal; decorator: image(toggle-input-disabled); }
+input[type="radio"] { decorator: image(radio-off); }
+input[type="radio"]:not([disabled]):hover, input[type="radio"]:not([disabled]):focus { decorator: image(radio-hover); }
+input[type="radio"]:checked, input[type="radio"]:checked:not([disabled]):hover, input[type="radio"]:checked:not([disabled]):focus { decorator: image(radio-on); }
+input[type="radio"]:not([disabled]):active, input[type="radio"]:checked:not([disabled]):active { decorator: image(radio-pressed); }
+input[type="radio"]:disabled { cursor: normal; decorator: image(radio-disabled); }
+input[type="radio"]:disabled:checked { decorator: image(radio-disabled-on); }
 
 
 /*
@@ -77,7 +93,7 @@ input[type="radio"]:active, input[type="checkbox"]:active, input[type="checkbox"
  */
 input.range sliderbar
 {
-    image-color: #ccc;
+    image-color: white;
 
     margin-top: -3dp;
     margin-left: -5dp;
@@ -85,13 +101,16 @@ input.range sliderbar
     width: 30dp;
     height: 24dp;
 
-    decorator: image( slidebar-button );
+    decorator: image(red-scale-n) content-box;
     cursor: drag;
+    box-sizing: border-box;
+    padding: 2dp;
 }
 
-input.range sliderbar:hover, input.range slidertrack:hover + sliderbar
+input.range:not([disabled]) sliderbar:hover, input.range:not([disabled]) slidertrack:hover + sliderbar, input.range:not([disabled]):focus sliderbar
 {
     image-color: #fff;
+    decorator: image(red-scale-h) content-box;
 }
 
 input.range slidertrack
@@ -100,8 +119,8 @@ input.range slidertrack
     padding-left: 5dp;
 
     height: 10dp;
-    image-color: #ccc;
-    decorator: tiled-horizontal( slidebar-l, slidebar-c, slidebar-r );
+    image-color: white;
+    decorator: tiled-horizontal(pal-slidebar-l, pal-slidebar-c, pal-slidebar-r);
 }
 
 
@@ -110,23 +129,23 @@ input.range slidertrack
  */
 select
 {
-    decorator: tiled-box(
-        textbox-tb-tl, textbox-tb-t, textbox-tb-tr,
-        textbox-tb-l,  textbox-tb-c, textbox-tb-r,
-        textbox-tb-bl, textbox-tb-b, textbox-tb-br
-    );
+    decorator: none;
     font-size: 14dp;
-    color: #fff;
+    color: white;
 
     text-align: left;
 
-    padding: 0dp 8dp;
+    padding: 0dp 7dp;
     vertical-align: middle;
-    min-width: 60dp;
+    min-width: 76dp;
 
     height: 26dp;
-    line-height: 26dp;
+    line-height: 24dp;
     cursor: hand;
+    background-color: rgb(15,15,13);
+    border: 1dp rgb(201,195,178);
+    border-radius: 2dp;
+    box-sizing: border-box;
 }
 
 select option
@@ -136,12 +155,15 @@ select option
     line-height: 26dp;
     border-top: 1dp #777;
     padding-left: 4dp;
+    border-top-color: rgb(54,52,45);
+    color: white;
 }
 
-select option:hover
+select option:not([disabled]):hover, select option:not([disabled]):checked, select option:not([disabled])[selected]
 {
-    background: rgba(0, 0, 0, 200);
-    color: #f39c12;
+    background: rgb(63,17,8);
+    color: white;
+    decorator: vertical-gradient(rgb(128,62,44) rgb(63,17,8));
 }
 
 select selectarrow
@@ -150,53 +172,64 @@ select selectarrow
     height: 22dp;
     margin-right: -5dp;
 
-    decorator: image( dropdown-button-n );
+    decorator: image(sq-down-n) content-box;
     cursor: hand;
+    box-sizing: border-box;
+    padding: 1dp 2dp;
 }
 
-select selectarrow:hover
+select:not([disabled]) selectarrow:hover, select:not([disabled]):focus selectarrow
 {
-    decorator: image( dropdown-button-h );
+    decorator: image(sq-down-h) content-box;
 }
 
-select selectarrow:active,
-select selectarrow:checked
+select:not([disabled]) selectarrow:active,
+select:not([disabled]) selectarrow:checked
 {
-    decorator: image( dropdown-button-a );
+    decorator: image(sq-down-p) content-box;
 }
 
 select:disabled selectarrow
 {
-    decorator: image( dropdown-button-d );
+    decorator: image(sq-down-d) content-box;
     cursor: normal;
 }
 
 select selectvalue:hover
 {
-    color: #f39c12;
+    color: white;
 }
 
 select selectbox option[selected]
 {
-    color: #f39c12;
+    color: white;
 }
 
 select selectbox
 {
     margin-left: 1dp;
     margin-top: 1dp;
-    background: rgba(0,0,0, 220);
+    background: rgb(22,22,19);
     padding-bottom: 1dp;
 
-    border-bottom: 1dp #777;
-    border-left: 1dp #777;
-    border-right: 1dp #777;
+    border-bottom: 1dp rgb(201,195,178);
+    border-left: 1dp rgb(201,195,178);
+    border-right: 1dp rgb(201,195,178);
+    border: 1dp rgb(201,195,178);
 }
 
 select selectbox option[disabled],
 select selectbox option[disabled]:hover
 {
     cursor: normal;
-    color: gray;
-    background: #75757573;
+    color: rgb(125,122,111);
+    background: rgb(22,22,19);
+    decorator: none;
 }
+
+input.range:not([disabled]) sliderbar:active { decorator: image(red-scale-p) content-box; }
+input.range:disabled sliderbar { decorator: image(pal-slidebar-button-d) content-box; }
+
+select:not([disabled]):hover, select:not([disabled]):focus { border-color: rgb(190,64,53); }
+select:disabled { color: rgb(143,137,119); border-color: rgb(54,52,45); }
+select:disabled selectvalue, select:disabled selectvalue:hover { color: rgb(143,137,119); }

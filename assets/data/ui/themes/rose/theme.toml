@@ -1,7 +1,8 @@
-[theme]
-name = "ROSE Glass UI"
-authors = ["Rednim Games"]
+name = "ROSE"
 
-fonts = [
-    ""
-]
+# Nunito family. Emoji and CJK fallback faces are built into the client.
+[[fonts]]
+file = "font/nunito/Nunito-VariableFont_wght.ttf"
+
+[[fonts]]
+file = "font/nunito/Nunito-Italic-VariableFont_wght.ttf"

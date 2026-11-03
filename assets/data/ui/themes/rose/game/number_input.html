@@ -14,36 +14,48 @@
             #number-input
             {
                 display: block;
-                width: 140dp;
+                width: 162dp;
+                height: 32dp;
+                padding: 5dp;
+                line-height: 20dp;
                 margin: auto;
                 font-size: 16dp;
                 font-weight: 800;
+                color: #fff;
             }
 
             .input-container
             {
                 width: 100%;
-                height: 2em;
+                height: 38dp;
             }
 
             .button-container
             {
-                width: 100%;
+                width: 162dp;
+                margin: auto;
                 display: flex;
                 flex-direction: row;
+                align-items: center;
+                gap: 3dp;
             }
 
             button.default
             {
                 flex: 1;
                 min-width: 22dp;
-                font-size: 16dp;
+                height: 28dp;
+                margin-top: 1dp;
+                margin-bottom: 2dp;
+                padding: 2dp 7dp;
+                line-height: 22dp;
+                font-size: 14dp;
                 font-weight: 800;
             }
         </style>
     </head>
 
-    <body id="game-number-input" data-model="number-input" template="window-small" onkeyup="input">
+    <body open-sound="3" close-sound="4" id="game-number-input" data-model="number-input" template="window-small" onkeyup="input">
         <div class="input-container">
             <label id="number-input" class="textarea">{{number}}</label>
         </div>

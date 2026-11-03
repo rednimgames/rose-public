@@ -26,7 +26,12 @@
             tabset > tabs
             {
                 width: 140dp;
-                display: block;
+                display: flex;
+                flex-direction: column;
+                flex: none;
+                gap: 2dp;
+                box-sizing: border-box;
+                border-right: 1dp rgb(120, 75, 69);
             }
 
             tabset > panels
@@ -51,12 +56,49 @@
                 padding: 2dp 2dp 2dp 4dp;
             }
 
-            tab.default
+            #options-tabs > tabs > .ui-tab
             {
-                display: inline-block;
-                font-weight: 800;
+                flex: none;
+                width: auto;
+                margin-right: -1dp;
                 font-effect: outline(1dp black);
+                border-bottom-color: rgb(80, 77, 63);
+                border-right-color: rgb(120, 75, 69);
+                border-top-right-radius: 0;
+                border-bottom-left-radius: 3dp;
+            }
+
+            #options-tabs > tabs > .ui-tab:selected
+            {
+                decorator: horizontal-gradient(rgb(128, 62, 44) rgb(63, 17, 8));
+                border-bottom-color: rgb(190, 64, 53);
+                border-right-color: rgb(63, 17, 8);
+            }
+
+            button.default
+            {
+                min-width: 0;
+                height: 24dp;
+                padding: 0dp 7dp;
+                line-height: 22dp;
+                font-size: 13dp;
+                white-space: nowrap;
+            }
+
+            #chat-tab-choices
+            {
+                height: auto;
                 width: 100%;
+                justify-content: flex-start;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                font-effect: outline(1dp black);
+            }
+
+            #chat-tab-choices > .ui-tab,
+            #chat-tab-choices > button.default
+            {
+                flex: none;
             }
 
             /* ── Section group boxes ── */
@@ -150,18 +192,18 @@
             /* ── Form controls ── */
             select
             {
-                width: 180dp;
+                width: 196dp;
             }
 
             select.small
             {
-                width: 100dp;
+                width: 116dp;
             }
 
             select.medium,
             select.medium#text
             {
-                width: 130dp;
+                width: 146dp;
             }
 
             input.range.big
@@ -236,7 +278,7 @@
             .keybind-table td:nth-child(1)
             {
                 width: auto;
-                line-height: 34dp;
+                line-height: 24dp;
             }
 
             .keybind-table td:nth-child(2),
@@ -262,15 +304,18 @@
             {
                 display: flex;
                 justify-content: flex-end;
+                gap: 4dp;
                 margin-top: 6dp;
             }
+            /* Larger toggles fit the existing18dp text rows without growing their cards. */
+            input[type="checkbox"], input[type="radio"] { margin-top: -2dp; margin-bottom: -2dp; }
         </style>
     </head>
 
-    <body id="game-options" template="window-resizeable">
+    <body open-sound="3" close-sound="4" id="game-options" template="window-resizeable">
         <tabset id="options-tabs">
             <!-- ===================== VIDEO ===================== -->
-            <tab class="default"><str string-id="478">Video</str></tab>
+            <tab class="ui-tab"><str string-id="478">Video</str></tab>
             <panel class="content-box">
                 <div class="options-panel" data-model="options-data">
 
@@ -454,6 +499,40 @@
                                         <label for="particle-invert">Invert particles</label>
                                     </td>
                                 </tr>
+                                <!-- video.anti_aliasing is an index: 0 None, 1 FXAA, 2+ MSAA -->
+                                <tr>
+                                    <td>
+                                        <div class="tooltip">
+                                            Particle Half Resolution
+                                            <span class="tooltiptext" style="left: 0; width: 300dp; text-align: left">Draws particles at half resolution: much faster with many effects on screen, but particles look slightly softer.<br/><fc_yellow>Off:</fc_yellow> particles always at full resolution (sharpest).<br/><fc_yellow>Adaptive:</fc_yellow> half resolution only while many particles keep the frame rate below the FPS limit or VSync.<br/><fc_yellow>Always:</fc_yellow> particles always at half resolution (fastest).</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <select data-value="video.particle_half_resolution" data-attrif-disabled="video.anti_aliasing >= 2" onchange="particle-quality">
+                                            <option value="0">Off</option>
+                                            <option value="1">Adaptive</option>
+                                            <option value="2">Always</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr data-if="video.anti_aliasing >= 2">
+                                    <td></td>
+                                    <td><fc_orange>Requires Anti Aliasing set to None or FXAA.</fc_orange></td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="particle-msaa" type="checkbox" data-checked="video.particle_msaa" onchange="particle-quality"/>
+                                        <label for="particle-msaa">Antialiased particles with MSAA (slower)</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input id="particle-simulation-lod" type="checkbox" data-checked="video.particle_simulation_lod" onchange="particle-quality"/>
+                                        <label for="particle-simulation-lod">Update distant particles less often</label>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </details>
@@ -527,7 +606,7 @@
             </panel>
 
             <!-- ===================== AUDIO ===================== -->
-            <tab class="default"><str string-id="479">Audio</str></tab>
+            <tab class="ui-tab"><str string-id="479">Audio</str></tab>
             <panel class="content-box">
                 <div class="options-panel" data-model="options-data">
                     <form>
@@ -674,7 +753,7 @@
             </panel>
 
             <!-- ===================== INTERFACE ===================== -->
-            <tab class="default"><str string-id="480">Interface</str></tab>
+            <tab class="ui-tab"><str string-id="480">Interface</str></tab>
             <panel class="content-box">
                 <div class="options-panel" data-model="options-data">
                     <form>
@@ -691,6 +770,13 @@
                                                 <option value="0" selected>English</option>
                                                 <option value="1">Portugu&#234;s</option>
                                                 <option value="2">Fran&#231;ais</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Theme</td>
+                                        <td>
+                                            <select id="theme" data-value="interface.theme" onchange="interface-theme" class="medium">
                                             </select>
                                         </td>
                                     </tr>
@@ -974,7 +1060,7 @@
             </panel>
 
             <!-- ===================== GAME ===================== -->
-            <tab class="default"><str string-id="1366">Game</str></tab>
+            <tab class="ui-tab"><str string-id="1366">Game</str></tab>
             <panel class="content-box">
                 <div class="options-panel" data-model="options-data">
 
@@ -1139,7 +1225,7 @@
             </panel>
 
             <!-- ===================== KEY BINDINGS ===================== -->
-            <tab class="default">Key Bindings</tab>
+            <tab class="ui-tab">Key Bindings</tab>
             <panel class="content-box">
                 <div class="options-panel" data-model="options-data">
 
@@ -1235,7 +1321,7 @@
             </panel>
 
             <!-- ===================== GAMEPAD ===================== -->
-            <tab class="default">Gamepad</tab>
+            <tab class="ui-tab">Gamepad</tab>
             <panel class="content-box">
                 <div class="options-panel" data-model="options-data">
 
@@ -1245,12 +1331,12 @@
                             <thead><tr><td></td><td>Button</td><td></td></tr></thead>
                             <tr>
                                 <td>Layer 1</td>
-                                <td><button class="default" style="width: 180dp" data-event-click="gp_layer_rebind(1)">{{gp_layer1_key}}</button></td>
+                                <td><button class="default" data-event-click="gp_layer_rebind(1)">{{gp_layer1_key}}</button></td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>Layer 2</td>
-                                <td><button class="default" style="width: 180dp" data-event-click="gp_layer_rebind(2)">{{gp_layer2_key}}</button></td>
+                                <td><button class="default" data-event-click="gp_layer_rebind(2)">{{gp_layer2_key}}</button></td>
                                 <td></td>
                             </tr>
                         </table>
@@ -1346,7 +1432,7 @@
             </panel>
 
             <!-- ===================== CHAT ===================== -->
-            <tab id="chat-options-tab" class="default">Chat</tab>
+            <tab id="chat-options-tab" class="ui-tab">Chat</tab>
             <panel class="content-box">
                 <div id="chat-options-panel" class="options-panel" data-model="chat-box">
 
@@ -1387,20 +1473,20 @@
                         <!-- Chat Box Tabs -->
                         <div class="settings-group">
                             <h3>Chat Box Tabs</h3>
-                            <div style="display: flex; font-effect: outline(1dp black); flex-direction: row; width: 100%; align-items: flex-start; flex-wrap: wrap;">
-                                <button class="default" data-for="tabs" data-class-selected="tab_index == it_index" data-event-click="tab_index = it_index; current_tab_changed()" style="min-width: 5dp;">{{it.name}}</button>
+                            <div id="chat-tab-choices" class="ui-tab-strip">
+                                <button class="ui-tab" data-for="tabs" data-class-selected="tab_index == it_index" data-event-click="tab_index = it_index; current_tab_changed()">{{it.name}}</button>
                                 <button class="default" style="min-width: 5dp;" data-event-click="add_tab()">+</button>
                             </div>
                             <table>
                                 <tbody>
                                     <tr>
                                         <td style="width: 150dp;">Name</td>
-                                        <td><input id="tab-name" type="text" data-value="tabs[tab_index].name" style="width: 100%;" maxlength="30" /></td>
+                                        <td><input id="tab-name" type="text" data-value="tabs[tab_index].name" size="30" style="max-width: 100%;" maxlength="30" /></td>
                                     </tr>
                                     <tr>
                                         <td style="width: 150dp;">Send Message Type</td>
                                         <td>
-                                            <select style="width:150dp;" data-value="tabs[tab_index].default_input_type" data-event-change="default_input_type_changed()">
+                                            <select style="width:166dp;" data-value="tabs[tab_index].default_input_type" data-event-change="default_input_type_changed()">
                                                 <option value="-1">Do not change</option>
                                                 <option value="0">Chat</option>
                                                 <option value="1">"Whisper</option>

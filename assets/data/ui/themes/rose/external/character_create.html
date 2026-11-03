@@ -11,6 +11,11 @@
             }
 
             .button-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                width: 100%;
                 padding-left: 10dp;
                 padding-right: 10dp;
             }
@@ -18,6 +23,28 @@
                 display: inline-block;
                 width: 140dp;
                 text-align: center;
+                color: #fff;
+            }
+
+            #character-actions {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                /* Match the value, both arrows, and their two inner margins. */
+                width: 198dp;
+                gap: 2dp;
+                text-align: center;
+            }
+
+            #character-actions button.default {
+                width: 100%;
+                min-width: 0;
+                height: 24dp;
+                flex-shrink: 0;
+                padding: 0dp 19dp;
+                font-size: 13dp;
+                line-height: 22dp;
+                white-space: nowrap;
             }
 
             h3 {
@@ -25,7 +52,7 @@
             }
 
             #character_name {
-                border: 1dp transparent;
+                padding: 4dp 6dp;
             }
 
             #character_name.invalid {
@@ -72,7 +99,7 @@
 
             <br />
 
-            <div style="text-align: center;">
+            <div id="character-actions">
                 <div class="tooltip">
                     <button class="default" data-attrif-disabled="!is_valid_name(name)" data-event-click="create_character(name, gender[gender_index].value, face[face_index].value, hair[hair_index].value, hair_color[hair_color_index].value)">Create</button>
                     <span class="tooltiptext" data-visible="!is_valid_name(name)"><str string-id="1175" /></span>

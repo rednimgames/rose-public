@@ -16,7 +16,7 @@
         flex: 1;
         display: flex;
         flex-direction: column;
-        margin: 5dp;
+        margin: 5dp 5dp 0dp;
       }
 
       #submain-container {
@@ -75,11 +75,49 @@
       }
 
       .crafting-container {
-        margin: 5dp;
+        margin: 5dp 5dp 0dp;
         display: flex;
-        flex-direction: column;
-        justify-content: center;
+        flex-direction: row;
+        justify-content: flex-start;
         align-items: center;
+        gap: 8dp;
+      }
+
+      .crafting-container > .tooltip,
+      .crafting-container > button.default {
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+
+      .crafting-value {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: 2dp;
+      }
+
+      .crafting-value label.custom {
+        box-sizing: border-box;
+        width: 70dp;
+        height: 24dp;
+        padding: 1dp 4dp;
+        font-size: 13dp;
+        line-height: 22dp;
+        white-space: nowrap;
+      }
+
+      .crafting-value label.amount {
+        width: 40dp;
+      }
+
+      .crafting-container button.default {
+        min-width: 0;
+        height: 24dp;
+        flex-shrink: 0;
+        padding: 0dp 13dp;
+        font-size: 13dp;
+        line-height: 22dp;
+        white-space: nowrap;
       }
 
       label.item-name {
@@ -143,16 +181,23 @@
       }
 
       select#make-type {
-        width: 200dp;
+        width: 216dp;
       }
 
       select option:not(option[disabled]):hover > * {
-        color: #f39c12;
+        color: white;
+      }
+
+      #item-list-pane {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
       }
 
       #item-list {
-        overflow-y: scroll;
-        height: 360dp;
+        overflow-y: auto;
+        flex: 1;
+        height: 0dp;
       }
 
       .mat-prog {
@@ -218,15 +263,17 @@
       }
 
       button.amount {
-        margin-top: -7dp;
-        margin-right: -10dp;
+        position: relative;
+        left: 8dp;
+        top: -3dp;
+        margin: 0;
         width: 30dp;
         height: 27dp;
         decorator: image(craftammount-button-n);
       }
 
       button.amount:disabled,
-      button[disabled] {
+      button.amount[disabled] {
         cursor: normal;
         decorator: image(craftammount-button-d);
       }
@@ -241,7 +288,7 @@
     </style>
   </head>
 
-  <body id="game-crafting" class="window-fixed-size">
+  <body open-sound="3" close-sound="4" id="game-crafting" class="window-fixed-size">
     <div data-model="crafting">
       <handle
         class="window-title"
@@ -277,7 +324,7 @@
             <option value="581" data-attrif-selected="selected_make_class == 581" data-attrif-disabled="skill_level &lt; 1">Castle Gear Body</option>
             <option value="591" data-attrif-selected="selected_make_class == 591" data-attrif-disabled="skill_level &lt; 2">Castle Gear Engine</option>
             <option value="601" data-attrif-selected="selected_make_class == 601" data-attrif-disabled="skill_level &lt; 1">Castle Gear Leg</option>
-            <option value="611" data-attrif-selected="selected_make_class == 611" data-attrif-disabled="skill_level &lt; 2">Castle Gear Weapons</option>
+            <option value="611" data-attrif-selected="selected_make_class == 611" data-attrif-disabled="skill_level &lt; 2">Castle Gear Arms</option>
           </select>
           <select
             id="make-type"
@@ -299,7 +346,7 @@
         <div id="submain-container">
           <div class="main-container">
             <!-- Item List -->
-            <div class="window-pane sub-container">
+            <div id="item-list-pane" class="window-pane sub-container">
               <span class="sub-title"> </span>
               <listbox
                 id="item-list"
@@ -468,15 +515,13 @@
 
             <!-- Crafting -->
             <div class="crafting-container">
-              <div class="mp-container">
-                <div class="mp-container">
-                  <button id="amount" class="amount" onclick="set-amount" />
-                  <label class="custom amount">{{craft_amount}}</label>
-                </div>
-                <div class="mp-container">
-                  <img id="suc-rate" sprite="percent-icon" />
-                  <label class="custom">{{success_rate | format(2)}}%</label>
-                </div>
+              <div class="crafting-value">
+                <img id="suc-rate" sprite="percent-icon" />
+                <label class="custom">{{success_rate | format(2)}}%</label>
+              </div>
+              <div class="crafting-value">
+                <button id="amount" class="amount" onclick="set-amount" />
+                <label class="custom amount">{{craft_amount}}</label>
               </div>
 
               <div class="tooltip" data-if="!is_crafting">

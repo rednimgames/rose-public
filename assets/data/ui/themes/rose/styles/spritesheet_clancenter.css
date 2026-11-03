@@ -1,5 +1,5 @@
 @spritesheet clancenter-0 {
-    src: /3ddata/control/res/clancenter.dds;
+    src: /3ddata/control/res/clancenter.dds?filter=point;
     clancenter-0: 0px 0px 20px 20px;
     clancenter-1: 20px 0px 20px 20px;
     clancenter-2: 40px 0px 20px 20px;
