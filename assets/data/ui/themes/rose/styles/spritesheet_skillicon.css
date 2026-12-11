@@ -1559,3 +1559,8 @@
     src: /3ddata/control/res/icon26.dds;
     skillicon-1521: 440px 40px 40px 40px;
 }
+
+@spritesheet skill_icons_rozzilla {
+    src: /3ddata/control/res/icon64.dds;
+    skillicon-1522: 240px 120px 40px 40px;
+}

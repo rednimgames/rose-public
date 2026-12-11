@@ -25,7 +25,8 @@
 
             #state-icon-container { margin-top: 5dp; width: 195dp; }
             .hud-status-row { display: flex; flex-wrap: wrap; }
-            .hud-status-icon { display: inline-block; width: 20dp; height: 20dp; margin: 0 1dp 1dp 0; flex-shrink: 0; }
+            .hud-status-slot { display: inline-block; width: 20dp; height: 20dp; margin: 0 1dp 1dp 0; flex-shrink: 0; }
+            .hud-status-icon { display: block; width: 100%; height: 100%; }
             .hud-status-icon img { width: 20dp; height: 20dp; pointer-events: none; }
             .hud-status-icon.blink { opacity: 0.25; }
             .hud-status-icon.inactive img { image-color: rgb(255, 0, 0); }
@@ -167,7 +168,9 @@
         <!-- State Icons -->
         <div id="state-icon-container" onclick="ignore" data-model="hud-statuses">
             <div class="hud-status-row" data-for="group : groups" data-if="group.statuses.size > 0">
-                <span class="hud-status-icon" data-for="status : group.statuses" data-class-blink="status.blink" data-class-inactive="!status.active" data-class-warning="status.is_warning" data-attr-hud-status="status.index"><img data-attr-sprite="status.sprite"/></span>
+                <span class="hud-status-slot" data-for="status : group.statuses">
+                    <span class="hud-status-icon" data-class-blink="status.blink" data-class-inactive="!status.active" data-class-warning="status.is_warning" data-attr-hud-status="status.index"><img data-attr-sprite="status.sprite"/></span>
+                </span>
             </div>
         </div>
     </body>

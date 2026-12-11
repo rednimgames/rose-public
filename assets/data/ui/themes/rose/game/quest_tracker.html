@@ -8,7 +8,8 @@
         <style>
             #game-quest-tracker {
                 font-effect: outline(1dp black), shadow(2dp 2dp black);
-                width: auto;
+                width: 300dp;
+                max-width: 100%;
                 height: auto;
                 max-height: 100%; 
             }
@@ -61,10 +62,9 @@
             }
 
             #quest-area {
-                min-width: 200dp;
                 min-height: 20dp;
-                display: inline-block;
-                width: auto;
+                display: block;
+                width: 100%;
                 border-radius: 3.5dp;
                 transition: background 0.4s, min-height 0.4s;
             }
@@ -101,7 +101,8 @@
             }
 
             .quest-name {
-                /*white-space: nowrap;*/
+                white-space: normal;
+                word-break: break-word;
                 color: rgb(255, 215, 57);
                 font-weight: 800;
                 margin-bottom: 2dp;
@@ -129,7 +130,9 @@
             }
 
             .quest-objective {
-                display: inline-block;
+                display: block;
+                white-space: normal;
+                word-break: break-word;
                 color: rgb(255, 255, 255);
                 margin: 2dp 0dp;
             }
@@ -141,7 +144,8 @@
                 font-weight: 800;
                 letter-spacing: 0.9dp;
                 margin: 1dp;
-                white-space: nowrap;
+                white-space: normal;
+                word-break: break-word;
             }
 
             .quest-item-completed {
@@ -269,10 +273,7 @@
                                     <input type="range" min="8" max="24" step="0.5" data-value="font_size" style="width: 100dp;" data-event-change="apply_settings = true"/>
                                 </div>
 
-                                <div class="setting-item">
-                                    <label>Max Items <span style="color: yellow">({{max_visible_quests}})</span></label>
-                                    <input type="range" min="1" max="10" step="1" data-value="max_visible_quests" style="width: 100dp;" data-event-change="apply_settings = true"/>
-                                </div>
+
                             </div>
                         </div>
                         <span class="line-splitter" style="width: 250dp;"></span>
@@ -302,7 +303,7 @@
                                 data-if="item.item_id != 0"
                                 data-class-quest-item-completed="item.is_completed"
                                 data-class-quest-item-incomplete="!item.is_completed">
-                                <span>•</span>
+                                <span>&#8226;</span>
                                 <span data-if="item.is_hidden">
                                     [{{item.required_amount - item.current_amount}}/{{item.required_amount}}]
                                     {{item.name}}

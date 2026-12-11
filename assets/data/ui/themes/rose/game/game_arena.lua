@@ -16,6 +16,7 @@ local art = {
     LGAM023 = 'draconispeaks',
     LGAM030 = 'akramarena',
     LGAM037 = 'sikukucatacombs',
+    LGAM051 = 'ageofzatana',
 }
 local function image(item)
     local screenshot = art[item.art_key]
@@ -50,7 +51,7 @@ local function render_detail()
             '" onclick="join:' .. version.id .. '"' .. (enabled and '' or ' disabled="disabled"') .. '>' .. label .. '</button></div></div>'
     end
     local html = '<div class="arena-hero" style="decorator: image(' .. image(item) .. ' cover);"><div class="arena-hero-caption"><span class="arena-caption">' ..
-        (item.kind == 1 and 'Dungeon' or 'PvP Arena') .. '</span><div class="ui-section-title">' .. escape(name(item)) .. '</div></div></div>' ..
+        (item.kind == 1 and 'Dungeon' or item.kind == 3 and 'Raid' or 'PvP Arena') .. '</span><div class="ui-section-title">' .. escape(name(item)) .. '</div></div></div>' ..
         '<div class="arena-stats"><span>Players: <b>' .. item.players_min .. ' - ' .. item.players_max ..
         (item.kind == 2 and ' per team' or '') .. '</b></span><span>Pre-Groups: <b>' .. (item.pregroups and 'Allowed' or 'Not allowed') .. '</b></span></div>' ..
         '<div class="arena-version-heading"><span class="ui-section-title">Level brackets</span><span class="arena-caption">Your level: ' .. level .. '</span></div>' ..
@@ -62,8 +63,9 @@ local function render_detail()
         last_detail = html
     end
 end
+local kind_order = {[1] = 1, [3] = 2, [2] = 3}
 local function render()
-    local groups = {{label = 'Dungeons', kind = 1, rows = {}}, {label = 'PvP Arenas', kind = 2, rows = {}}}
+    local groups = {{label = 'Dungeons', kind = 1, rows = {}}, {label = 'Raids', kind = 3, rows = {}}, {label = 'PvP Arenas', kind = 2, rows = {}}}
     visible = {}
     for _, family in pairs(families) do
         local item, ok = family.versions[1], false
@@ -73,7 +75,7 @@ local function render()
         end
     end
     table.sort(visible, function(a, b)
-        if a.versions[1].kind ~= b.versions[1].kind then return a.versions[1].kind < b.versions[1].kind end
+        if a.versions[1].kind ~= b.versions[1].kind then return (kind_order[a.versions[1].kind] or 3) < (kind_order[b.versions[1].kind] or 3) end
         return a.id < b.id
     end)
     local found = false
@@ -87,7 +89,7 @@ local function render()
         local row = '<div id="arena-game-' .. family.id .. '" class="ui-list-row arena-card' .. (selected == family.id and ' selected' or '') .. '" arena-family="' .. family.id ..
             '" style="decorator: image(' .. image(item) .. ' cover);"><div class="arena-card-overlay"><div class="arena-card-copy"><span class="arena-card-name">' .. escape(name(item)) ..
             '</span><span class="arena-caption">Lv ' .. lo .. ' - ' .. hi .. '</span></div><span class="arena-dot' .. (ok and ' eligible' or '') .. '" /></div></div>'
-        local group = groups[item.kind == 1 and 1 or 2]
+        local group = groups[kind_order[item.kind] or 3]
         group.rows[#group.rows + 1] = row
     end
     local parts = {}
@@ -148,7 +150,7 @@ document:AddEventListener('click', function(event)
         local category, family = tonumber(target:GetAttribute('arena-filter')), tonumber(target:GetAttribute('arena-family'))
         if category then
             filter = category
-            for index, id in ipairs({'arena-all', 'arena-dungeons', 'arena-pvp'}) do el(id):SetClass('selected', filter == index - 1) end
+            for id, value in pairs({['arena-all'] = 0, ['arena-dungeons'] = 1, ['arena-raids'] = 3, ['arena-pvp'] = 2}) do el(id):SetClass('selected', filter == value) end
             render()
             return
         end

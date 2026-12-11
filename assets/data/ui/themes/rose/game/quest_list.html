@@ -10,10 +10,10 @@
         <style>
             #game-quest-list
             {
-                width: 410dp;
+                width: 720dp;
                 height: 457dp;
-                min-width: 320dp;
-                min-height: 457dp;
+                min-width: 680dp;
+                min-height: 305dp;
             }
 
             button.default {
@@ -26,6 +26,8 @@
                 font-size: 13dp;
                 white-space: nowrap;
             }
+
+            #quest-detail-pane item-slot { flex-shrink: 0; }
 
             listbox-item {
                 padding: 1dp;
@@ -55,7 +57,20 @@
                 position: absolute;
                 left: -180dp;
             }
-        </style>
+        
+            .quest-name { position: relative; display: block; flex: 1; width: 0dp; min-width: 0dp; height: 20dp; }
+            .quest-name-label { position: absolute; left: 0dp; top: 0dp; display: block; width: 100%; height: 20dp; line-height: 20dp; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+            .quest-tooltip-anchor { position: absolute; left: 0dp; bottom: 20dp; width: 100vw; height: 0dp; pointer-events: none; }
+            #quest-list .quest-name .tooltiptext { left: 0dp; bottom: 0dp; width: auto; min-width: 0; height: auto; white-space: nowrap; opacity: 0; visibility: hidden; transition: none; }
+            #quest-list .quest-name-label:hover + .quest-tooltip-anchor .tooltiptext { opacity: 1; visibility: visible; transition: opacity 0.15s linear-in-out 0.4s; }
+            #quest-divider { display: flex; flex-shrink: 0; width: 8dp; align-items: center; justify-content: center; cursor: drag; }
+            #quest-divider:hover { background-color: rgba(160, 180, 200, 35); }
+            #quest-divider .grip { width: 2dp; height: 36dp; background-color: rgba(160, 180, 200, 130); pointer-events: none; }
+            #quest-divider:hover .grip { background-color: rgb(210, 225, 240); }
+                    .quest-track-tooltip { flex-shrink: 0; }
+            .quest-track-tooltip .tooltiptext { left: -180dp; transition: none; }
+            .quest-track-tooltip:hover .tooltiptext { transition: opacity 0.15s linear-in-out 0.4s; }
+</style>
     </head>
 
     <body open-sound="3" close-sound="4" id="game-quest-list" template="window-resizeable">
@@ -64,91 +79,96 @@
                 <div style="display: flex; flex-direction: row; margin: 1dp;">
                     <span>Quests: <label class="text num-quests">{{num_active_quests}} / {{max_active_quests}}</label></span>
                     <span style="flex: 1">&nbsp;</span>
+                    <span style="margin-right: 8dp;">Tracked: {{num_tracked_quests}} / {{max_tracked_quests}}</span>
+                    <button class="default" style="width: 94dp; height: 20dp; line-height: 18dp; font-size: 12dp; margin-right: 8dp;" id="quest-untrack-all" data-event-click="untrack_all()" data-attrif-disabled="num_tracked_quests == 0">Untrack All</button>
+                    <span style="flex: 1">&nbsp;</span>
                     <span>Daily Quests: <label class="text num-daily">{{num_daily_quests}} / {{max_daily_quests}}</label></span>
                 </div>
             </div>
             <br style="height: 4dp" />
-            <div class="content-box">
-                <div style="overflow: hidden auto; height: 110dp;">
-                    <listbox id="quest-list" data-event-change="selected_quest_index = ev.value != '' ? ev.value : 0">
-                        <listbox-item
-                            data-for="quest, quest_index : quest_list"
-                            data-value="quest_index"
-                            data-if="quest.id != 0"
-                        >
-                            <div style="display: flex; flex-direction: row; column-gap: 4dp; width: 100%; height: 20dp">
-                                <img data-attr-sprite="'stateicon-' + quest_icon(quest.id)" />
-                                <span style="flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><str data-attr-quest-name="quest.id" /></span>
-                                <div class="tooltip">
-                                    <button
-                                        class="checkbox"
-                                        data-attrif-checked="quest.show_in_tracker"
-                                        data-event-click="toggle_show_in_tracker(quest_index)"></button>
-                                    <span class="tooltiptext" data-if="quest.show_in_tracker == true">Hide from Quest Tracker</span>
-                                    <span class="tooltiptext" data-if="quest.show_in_tracker == false">Show in Quest Tracker</span>
+            <div class="quest-panes" style="flex: 1; min-height: 0; display: flex; flex-direction: row; column-gap: 0dp;">
+                <div id="quest-list-pane" class="content-box" style="width: 37%; min-width: 0; flex-shrink: 1; display: flex; flex-direction: column;">
+                    <div style="flex: 1; min-height: 0; overflow: hidden auto;">
+                        <listbox id="quest-list" data-event-change="selected_quest_index = ev.value != '' ? ev.value : 0">
+                            <listbox-item
+                                data-for="quest, quest_index : quest_list"
+                                data-value="quest_index"
+                                data-if="quest.id != 0"
+                            >
+                                <div style="display: flex; flex-direction: row; column-gap: 4dp; width: 100%; height: 20dp">
+                                    <img data-attr-sprite="'stateicon-' + quest_icon(quest.id)" />
+                                    <span class="tooltip quest-name"><str class="quest-name-label" data-attr-quest-name="quest.id" /><span class="quest-tooltip-anchor"><str class="tooltiptext" data-attr-quest-name="quest.id" /></span></span>
+                                    <div class="tooltip quest-track-tooltip">
+                                        <button
+                                            class="checkbox"
+                                            data-attrif-checked="quest.show_in_tracker"
+                                            data-attr-id="'quest-track-' + quest_index" data-event-click="toggle_show_in_tracker(quest_index)"></button>
+                                        <span class="tooltiptext" data-if="quest.show_in_tracker == true">Hide from Quest Tracker</span>
+                                        <span class="tooltiptext" data-if="quest.show_in_tracker == false">Show in Quest Tracker</span>
+                                    </div>
                                 </div>
-                            </div>
-                        </listbox-item>
-                    </listbox>
-                </div>
-            </div>
-            <br style="height: 4dp" />
-            <div style="flex: 1; display: flex; flex-direction: row; column-gap: 2dp" data-alias-selected_quest="quest_list[selected_quest_index]">
-                <div style="display: flex; flex-direction: column; padding: 1dp; padding-top: 0dp; row-gap: 4dp;">
-                    <item-slot id="quest-item-0" item-actions
-                        data-attr-item-id="selected_quest.items[0].id"
-                        data-attr-item-type="selected_quest.items[0].type"
-                        data-attr-item-quantity="selected_quest.items[0].quantity"
-                        ondblclick="open_item" />
-                    <item-slot id="quest-item-1" item-actions
-                        data-attr-item-id="selected_quest.items[1].id"
-                        data-attr-item-type="selected_quest.items[1].type"
-                        data-attr-item-quantity="selected_quest.items[1].quantity"
-                        ondblclick="open_item" />
-                    <item-slot id="quest-item-2" item-actions
-                        data-attr-item-id="selected_quest.items[2].id"
-                        data-attr-item-type="selected_quest.items[2].type"
-                        data-attr-item-quantity="selected_quest.items[2].quantity"
-                        ondblclick="open_item" />
-                    <item-slot id="quest-item-3" item-actions
-                        data-attr-item-id="selected_quest.items[3].id"
-                        data-attr-item-type="selected_quest.items[3].type"
-                        data-attr-item-quantity="selected_quest.items[3].quantity"
-                        ondblclick="open_item" />
-                    <item-slot id="quest-item-4" item-actions
-                        data-attr-item-id="selected_quest.items[4].id"
-                        data-attr-item-type="selected_quest.items[4].type"
-                        data-attr-item-quantity="selected_quest.items[4].quantity"
-                        ondblclick="open_item" />
-                    <item-slot id="quest-item-5" item-actions
-                        data-attr-item-id="selected_quest.items[5].id"
-                        data-attr-item-type="selected_quest.items[5].type"
-                        data-attr-item-quantity="selected_quest.items[5].quantity"
-                        ondblclick="open_item" />
-                </div>
-                <div style="flex: 1; display: flex; flex-direction: column; padding-top: 1dp">
-                    <div style="flex: 1; overflow: hidden auto; padding: 4dp" class="content-box">
-                        <b style="color: yellow"><str data-attr-quest-name="selected_quest.id" /></b>
-                        <div style="height: 0.5em" />
-                        <str data-attr-quest-description="selected_quest.id" style="display: block" />
-                        <div data-if="quest_has_start_message(selected_quest.id)">
-                            <br />
-                            <div style="color: rgb(255, 255, 102)">Objective:</div>
-                            <str data-attr-quest-start-message="selected_quest.id" />
-                        </div>
-                        <div data-if="quest_has_end_message(selected_quest.id)">
-                            <br /><b>Reward:</b><br/>
-                            <str data-attr-quest-end-message="selected_quest.id" />
-                        </div>
+                            </listbox-item>
+                        </listbox>
                     </div>
-                    <div style="display: flex; align-items: center; height: 40dp;">
-                        <label class="text" style="width: 120dp" data-if="selected_quest.expiration_time != 0">
-                            <img sprite="GEN_DECO39" />
-                            <span style="padding-left: 4dp" class="time-remaining" data-if="selected_quest.expiration_time > world_time">{{format_world_time_duration(selected_quest.expiration_time - world_time)}}</span>
-                            <span style="padding-left: 4dp;" class="time-expired" data-if="selected_quest.expiration_time <= world_time"><str string-id="14" /></span>
-                        </label>
-                        <span style="flex: 1">&nbsp;</span>
-                        <button class="default" style="vertical-align: middle;" onclick="abandon_quest">Abandon Quest</button>
+                </div>
+                <percentage-handle id="quest-divider" property="width" primary_target="quest-list-pane" secondary_target="quest-detail-pane" min="25" max="45"><span class="grip"></span></percentage-handle>
+                <div id="quest-detail-pane" style="width: 63%; flex-shrink: 1; min-width: 0; display: flex; flex-direction: row; column-gap: 2dp" data-alias-selected_quest="quest_list[selected_quest_index]">
+                    <div style="display: flex; flex-direction: column; padding: 1dp; padding-top: 0dp; row-gap: 4dp;">
+                        <item-slot id="quest-item-0" item-actions
+                            data-attr-item-id="selected_quest.items[0].id"
+                            data-attr-item-type="selected_quest.items[0].type"
+                            data-attr-item-quantity="selected_quest.items[0].quantity"
+                            ondblclick="open_item" />
+                        <item-slot id="quest-item-1" item-actions
+                            data-attr-item-id="selected_quest.items[1].id"
+                            data-attr-item-type="selected_quest.items[1].type"
+                            data-attr-item-quantity="selected_quest.items[1].quantity"
+                            ondblclick="open_item" />
+                        <item-slot id="quest-item-2" item-actions
+                            data-attr-item-id="selected_quest.items[2].id"
+                            data-attr-item-type="selected_quest.items[2].type"
+                            data-attr-item-quantity="selected_quest.items[2].quantity"
+                            ondblclick="open_item" />
+                        <item-slot id="quest-item-3" item-actions
+                            data-attr-item-id="selected_quest.items[3].id"
+                            data-attr-item-type="selected_quest.items[3].type"
+                            data-attr-item-quantity="selected_quest.items[3].quantity"
+                            ondblclick="open_item" />
+                        <item-slot id="quest-item-4" item-actions
+                            data-attr-item-id="selected_quest.items[4].id"
+                            data-attr-item-type="selected_quest.items[4].type"
+                            data-attr-item-quantity="selected_quest.items[4].quantity"
+                            ondblclick="open_item" />
+                        <item-slot id="quest-item-5" item-actions
+                            data-attr-item-id="selected_quest.items[5].id"
+                            data-attr-item-type="selected_quest.items[5].type"
+                            data-attr-item-quantity="selected_quest.items[5].quantity"
+                            ondblclick="open_item" />
+                    </div>
+                    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding-top: 1dp">
+                        <div style="flex: 1; min-height: 0; overflow: hidden auto; padding: 10dp" class="content-box">
+                            <b style="color: yellow"><str data-attr-quest-name="selected_quest.id" /></b>
+                            <div style="height: 0.5em" />
+                            <str data-attr-quest-description="selected_quest.id" style="display: block" />
+                            <div data-if="quest_has_start_message(selected_quest.id)">
+                                <br />
+                                <div style="color: rgb(255, 255, 102)">Objective:</div>
+                                <str data-attr-quest-start-message="selected_quest.id" />
+                            </div>
+                            <div data-if="quest_has_end_message(selected_quest.id)">
+                                <br /><b>Reward:</b><br/>
+                                <str data-attr-quest-end-message="selected_quest.id" />
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; height: 40dp;">
+                            <label class="text" style="width: 120dp" data-if="selected_quest.expiration_time != 0">
+                                <img sprite="GEN_DECO39" />
+                                <span style="padding-left: 4dp" class="time-remaining" data-if="selected_quest.expiration_time > world_time">{{format_world_time_duration(selected_quest.expiration_time - world_time)}}</span>
+                                <span style="padding-left: 4dp;" class="time-expired" data-if="selected_quest.expiration_time <= world_time"><str string-id="14" /></span>
+                            </label>
+                            <span style="flex: 1">&nbsp;</span>
+                            <button class="default" style="vertical-align: middle;" onclick="abandon_quest">Abandon Quest</button>
+                        </div>
                     </div>
                 </div>
             </div>

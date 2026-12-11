@@ -5,28 +5,28 @@
         <link type="text/rcss" href="../styles/spritesheet_itemicon.css" />
         <link type="text/rcss" href="../styles/spritesheet_socketgem.css" />
         <link type="text/rcss" href="../styles/item_slot.css" />
-        <link type="text/rcss" href="../styles/components.css" />
         <style>
-            body { width: 332dp; max-width: 94vw; }
-            #vending-title { box-sizing: border-box; width: 100%; margin-bottom: 12dp; }
-            .vending-grid { width: 260dp; }
+            body { width: 218dp; max-width: 96vw; }
+            #personal-vending #window-content { height: auto; padding: 4dp; max-height: 80vh; overflow: auto; }
+            #window-title-text { padding-right: 26dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            #vending-title { display: block; box-sizing: border-box; width: 100%; margin-bottom: 4dp; }
+            .vending-grid { display: flex; flex-wrap: wrap; width: 210dp; gap: 2dp; justify-content: space-between; }
+            .vending-grid item-slot { width: 40dp; height: 40dp; flex: 0 0 40dp; border: 1dp transparent; margin: -1dp; }
             .vending-grid item-slot.listed { background-color: #80682080; }
-            .vending-selection { min-height: 42dp; }
-            #selected-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-            .vending-help { margin: 8dp 0; }
-            #vending-state { margin-bottom: 8dp; }
-            .vending-edit { text-align: center; }
-            #edit-buy { margin-top: 8dp; }
+            .vending-grid item-slot.selected { border-color: yellow; }
+            .vending-actions { display: flex; justify-content: space-between; margin-top: 4dp; }
+            .vending-actions > div { display: flex; }
+            .vending-actions button.default { min-width: 64dp; height: 24dp; padding: 0 8dp; line-height: 22dp; }
         </style>
     </head>
     <body open-sound="5" close-sound="4" id="personal-vending" template="window-fixed-size">
         <div data-model="vending-store">
         <input id="vending-title" type="text" class="default" maxlength="30" data-attrif-disabled="opened" />
-        <div class="ui-tabs">
-            <button id="sell-tab" class="default" onclick="sell" data-class-active="!buy">Sell</button>
-            <button id="buy-tab" class="default" onclick="buy" data-class-active="buy">Buy</button>
+        <div class="ui-tab-strip">
+            <tab id="sell-tab" class="ui-tab" onclick="sell" data-class-active="!buy">Sell</tab>
+            <tab id="buy-tab" class="ui-tab" onclick="buy" data-class-active="buy">Buy</tab>
         </div>
-        <div id="sell-panel" class="vending-grid ui-slot-grid ui-selectable-slots" data-if="!buy">
+        <div id="sell-panel" class="vending-grid" data-if="!buy">
             <item-slot id="vending-slot-0" data-slot="0" onclick="select" data-class-listed="slots[0].listed" data-class-selected="slots[0].selected" />
             <item-slot id="vending-slot-1" data-slot="1" onclick="select" data-class-listed="slots[1].listed" data-class-selected="slots[1].selected" />
             <item-slot id="vending-slot-2" data-slot="2" onclick="select" data-class-listed="slots[2].listed" data-class-selected="slots[2].selected" />
@@ -58,7 +58,7 @@
             <item-slot id="vending-slot-28" data-slot="28" onclick="select" data-class-listed="slots[28].listed" data-class-selected="slots[28].selected" />
             <item-slot id="vending-slot-29" data-slot="29" onclick="select" data-class-listed="slots[29].listed" data-class-selected="slots[29].selected" />
         </div>
-        <div id="buy-panel" class="vending-grid ui-slot-grid ui-selectable-slots" data-if="buy">
+        <div id="buy-panel" class="vending-grid" data-if="buy">
             <item-slot id="vending-slot-30" data-slot="0" onclick="select" data-class-listed="slots[30].listed" data-class-selected="slots[30].selected" />
             <item-slot id="vending-slot-31" data-slot="1" onclick="select" data-class-listed="slots[31].listed" data-class-selected="slots[31].selected" />
             <item-slot id="vending-slot-32" data-slot="2" onclick="select" data-class-listed="slots[32].listed" data-class-selected="slots[32].selected" />
@@ -90,17 +90,12 @@
             <item-slot id="vending-slot-58" data-slot="28" onclick="select" data-class-listed="slots[58].listed" data-class-selected="slots[58].selected" />
             <item-slot id="vending-slot-59" data-slot="29" onclick="select" data-class-listed="slots[59].listed" data-class-selected="slots[59].selected" />
         </div>
-        <div class="vending-selection ui-footer">
-            <div id="selected-name" class="ui-section-title">{{ selected_name }}</div>
-            <div class="ui-currency"><img id="selected-currency" sprite="button-zulie-n" data-style-visibility="has_selection ? 'visible' : 'hidden'" /><span id="selected-price">{{ selected_price }}</span></div>
-        </div>
-        <div class="vending-edit"><button id="edit-buy" class="default" onclick="edit-buy" data-if="buy" data-attrif-disabled="!edit_enabled">{{ edit_label }}</button></div>
-        <div class="vending-help ui-status">Drag items here. Shift-click to add or remove a listing.</div>
-        <div id="vending-state" class="ui-status">{{ state_label }}</div>
-        <div class="ui-actions">
-            <button id="reset" class="default" onclick="reset" data-attrif-disabled="opened">Reset</button>
-            <button id="start" class="default" onclick="start" data-if="!opened">Start</button>
-            <button id="stop" class="default" onclick="stop" data-if="opened">Stop</button>
+        <div class="vending-actions">
+            <div><button id="reset" class="default" onclick="reset" data-attrif-disabled="opened">Reset</button></div>
+            <div>
+                <button id="start" class="default" onclick="start" data-if="!opened">Start</button>
+                <button id="stop" class="default" onclick="stop" data-if="opened">Stop</button>
+            </div>
         </div>
         </div>
     </body>
